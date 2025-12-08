@@ -4,7 +4,7 @@ import { Filter } from 'bad-words';
 import badword from './badword'
 import Footer from './components/Footer';
 import Store from './components/Store';
-import Dragdrop from './components/Dragdrop';
+import Dragdrop from './components/desktop/Dragdrop';
 import MyBioFolder from './components/MyBioFolder';
 import MyComputer from './components/MyComputer';
 import ResumeFolder from './components/ResumeFolder';
@@ -12,20 +12,20 @@ import ProjectFolder from './components/ProjectFolder';
 import MailFolder from './components/MailFolder';
 import WebampPlayer from './components/WinampPlayer';
 import ResumeFile from './components/ResumeFile';
-import Shutdown from './components/Shutdown';
+import Shutdown from './components/system/Shutdown/Shutdown';
 import MineSweeper from './components/MineSweeper'
 import MsnFolder from './components/MsnFolder';
 import iconInfo from './icon.json'
-import Login from './components/Login';
+import Login from './components/system/Login/Login';
 import OpenProject from './components/OpenProject';
 import WindowsShutdown from './components/WindowsShutdown';
 import BgSetting from './components/BgSetting';
 import Run from './components/Run';
-import Notification from './components/Notification';
+import Notification from './components/system/Notification/Notification';
 import BTC from './components/BTC';
 import EmptyFolder from './components/EmptyFolder';
 import ErrorBtn from './components/ErrorBtn';
-import RightClickWindows from './components/RightClickWindows';
+import ContextMenu from './components/system/ContextMenu/ContextMenu';
 import axios from 'axios';
 import loadingSpin from './assets/loading.gif'
 import NewsApp from './components/NewsApp'
@@ -33,16 +33,16 @@ import SpinningCat from './components/SpinningCat';
 import Patch from './components/Patch';
 import WindowsDragLogin from './components/WindowsDragLogin';
 import TaskManager from './components/TaskManager';
-import Window from './components/Window';
-import PoemContent from './components/PoemContent';
-import { useWindowManager } from './hooks/useWindowManager';
+import Window from './components/ui/Window/Window';
+import PoemContent from './apps/poem/PoemContent';
+import { useWindowManager } from './core/window-manager/useWindowManager';
 import file4 from './assets/file4.png';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
   handleDoubleClickiframe, handleDoubleTapiframeMobile,
   iconContainerSize, iconImgSize, iconTextSize,
   handleDoubleClickPhotoOpen,
- } from './components/function/AppFunctions';
+} from './utils/functions/appFunctions';
 
 
 function App() {
@@ -1186,7 +1186,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <Patch/>
         <SpinningCat/>
         <NewsApp/>
-        <RightClickWindows/>
+        <ContextMenu/>
         <Notification/>
         <Shutdown/>
         <MyComputer/>
