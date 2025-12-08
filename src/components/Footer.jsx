@@ -77,6 +77,7 @@ export default function Footer() {
         setShutdownWindow,
         ClearTOclippyUsernameFunction,
         clippyUsername,
+        windowManager,
      } = useContext(UseContext);
 
      
@@ -316,6 +317,17 @@ export default function Footer() {
     };
 
     function handleHideFolder(index) { // unhide icon from tap
+        const name = tap[index];
+        
+        // Handle Managed Windows (Poems)
+        const managedWindow = windowManager.windows.find(w => w.id === name);
+        if (managedWindow) {
+            windowManager.toggleMinimize(name);
+            if (managedWindow.isMinimized) {
+                 windowManager.focusWindow(name);
+            }
+            return;
+        }
 
         const lowerCaseName = tap[index].toLowerCase().split(' ').join('');
 
