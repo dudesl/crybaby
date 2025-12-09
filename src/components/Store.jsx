@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import Draggable from 'react-draggable'
 import { motion } from 'framer-motion';
 import '../css/Store.css'
-import { imageMapping } from './function/AppFunctions';
+import { imageMapping } from '../utils/functions/appFunctions';
 import { BsChevronUp, BsChevronDown } from "react-icons/bs";
 import { IoIosSearch } from "react-icons/io";
 import iconInfo from '../icon.json'

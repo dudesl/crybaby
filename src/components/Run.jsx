@@ -5,7 +5,8 @@ import Draggable from 'react-draggable'
 import RunIcon from '../assets/run.png'
 import '../css/Run.css'
 import { BsCaretDownFill } from "react-icons/bs";
-import {imageMapping} from './function/AppFunctions' 
+import {imageMapping} from '../utils/functions/appFunctions'
+import { useWindows } from '../core/context';
 
 
 
@@ -19,7 +20,6 @@ function Run() {
     remountRunPosition,
     ErrorPopup, setErrorPopup,
     reMountRun,
-    ObjectState,
     themeDragBar,
     RunExpand, setRunExpand,
     lastTapTime, setLastTapTime,
@@ -34,6 +34,9 @@ function Run() {
     setCurrentFolder,
     setSelectedFolder,
    } = useContext(UseContext);
+
+  // Get ObjectState from WindowContext
+  const { ObjectState } = useWindows();
 
   const cannotOpenFile = ['internet', 'type', 'run', 'hard disk (c:)', 'hard disk (d:)', 'cd-rom' ]; // files that should not be opened by RUN
 

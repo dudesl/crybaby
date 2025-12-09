@@ -4,7 +4,7 @@ import { useDrag, useDrop } from 'react-dnd';
 import UseContext from '../Context';
 import dayjs from 'dayjs';
 import Switch from "react-switch";
-import { handleDoubleClickPhotoOpen } from '../components/function/AppFunctions'
+import { handleDoubleClickPhotoOpen } from '../utils/functions/appFunctions'
 
 import p1 from '../assets/001.jpg';
 import p2 from '../assets/002.jpg';

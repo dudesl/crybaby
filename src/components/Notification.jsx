@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import UseContext from '../Context';
 import msnIcon from '../assets/msn.png';
 import icon_wins95 from '../assets/95icon.png';
-import { imageMapping } from './function/AppFunctions';
+import { imageMapping } from '../utils/functions/appFunctions';
 
 function Notification() {
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);

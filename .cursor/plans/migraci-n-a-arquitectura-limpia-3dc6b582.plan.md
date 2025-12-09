@@ -235,22 +235,3 @@
 6. Fase 6 (Features) - Migrar features específicas
 7. Fase 7 (Limpieza) - Optimizar
 8. Fase 8 (Testing) - Validar todo
-
-### To-dos
-
-- [ ] Crear toda la estructura de carpetas nueva (core/, apps/, services/, utils/, components reorganizados)
-- [ ] Crear servicios base: storageService.js, storageKeys.js, chatService.js, fileSystemService.js
-- [ ] Crear sistema de registro de aplicaciones: appTypes.js y appRegistry.js con todas las apps existentes
-- [ ] Crear contextos separados: DesktopContext, WindowContext, SettingsContext, ChatContext, SystemContext
-- [ ] Crear hooks personalizados para cada contexto: useDesktop, useWindows, useSettings, useChat, useSystem
-- [ ] Crear useAppManager hook y BaseApp component para gestión de aplicaciones
-- [ ] Mover funciones de components/function/ a utils/functions/ y actualizar imports
-- [ ] Mover y organizar componentes UI: Window, Button, Icon a components/ui/
-- [ ] Mover y organizar componentes del escritorio: Dragdrop, Footer→Taskbar, crear DesktopIcon
-- [ ] Mover componentes del sistema: Login, Shutdown, Notification, RightClickWindows a components/system/
-- [ ] Migrar aplicaciones a estructura apps/[feature]/: poem, minesweeper, mail, etc.
-- [ ] Extraer lógica de escritorio de App.jsx a useDesktopState.js y Desktop.jsx
-- [ ] Extraer lógica de ventanas de App.jsx a windowStateManager.js
-- [ ] Refactorizar App.jsx para usar nuevos contextos y componentes, reducir a ~100 líneas
-- [ ] Actualizar todos los imports en componentes migrados para usar nuevas rutas
-- [ ] Probar todas las funcionalidades: apps, drag&drop, carpetas, localStorage, WebSocket

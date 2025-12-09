@@ -5,6 +5,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import Tile from './Tile';
 import '../css/Tile.css'
 import dayjs from 'dayjs';
+import { useWindows } from '../core/context';
 
 export default function WindowsDragLogin() {
 
@@ -20,8 +21,10 @@ export default function WindowsDragLogin() {
     tileBG,
     tileScreen,
     imageMapping,
-    ObjectState,
   } = useContext(UseContext);
+
+  // Get ObjectState from WindowContext
+  const { ObjectState } = useWindows();
 
   const notInstalled = ['Cat', 'AiAgent','Winamp','Paint','3dObject']
   const bannedIcon = ['Photo', 'Internet', 'Bitcoin'];

@@ -2,8 +2,9 @@ import UseContext from '../Context'
 import { useContext, useState } from "react";
 import Draggable from 'react-draggable'
 import { motion } from 'framer-motion';
-import { imageMapping } from './function/AppFunctions';
+import { imageMapping } from '../utils/functions/appFunctions';
 import '../css/TaskManager.css'
+import { useWindows } from '../core/context';
 
 function TaskManager() {
 
@@ -15,7 +16,6 @@ function TaskManager() {
     setShutdownWindow,
     TaskManagerExpand, setTaskManagerExpand,
     themeDragBar,
-    ObjectState,
     StyleHide,
     isTouchDevice,
     handleSetFocusItemTrue,
@@ -25,6 +25,9 @@ function TaskManager() {
     deleteTap,
 
    } = useContext(UseContext);
+
+  // Get ObjectState from WindowContext
+  const { ObjectState } = useWindows();
 
 
 

@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useRef, } from 'react'
 import UserContext from './Context'
-import { Filter } from 'bad-words';
-import badword from './badword'
+import { useSettings } from './core/hooks/useSettings';
+import { useChat } from './core/hooks/useChat';
+import { useSystem } from './core/hooks/useSystem';
+import { useDesktopState } from './core/desktop/useDesktopState';
+import { useWindows } from './core/hooks/useWindows';
+import { useDesktop } from './core/hooks/useDesktop';
 import Footer from './components/Footer';
 import Store from './components/Store';
 import Dragdrop from './components/desktop/Dragdrop';
@@ -36,6 +40,8 @@ import TaskManager from './components/TaskManager';
 import Window from './components/ui/Window/Window';
 import PoemContent from './apps/poem/PoemContent';
 import { useWindowManager } from './core/window-manager/useWindowManager';
+import { WindowStateManager } from './core/window-manager/windowStateManager';
+import { windowHelpers } from './core/window-manager/windowHelpers';
 import file4 from './assets/file4.png';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
@@ -46,139 +52,140 @@ import { StyleHide, imageMapping,
 
 
 function App() {
-  const [itemIsBeingDeleted, setItemIsBeingDeleted] = useState('')
-  const [itemBeingSelected, setItemBeingSelected] = useState(null)
+  // Initialize hooks
+  const settingsHook = useSettings();
+  const chatHook = useChat();
+  const systemHook = useSystem();
+  const desktopStateHook = useDesktopState();
+  
+  // Extract values from hooks
+  const {
+    localBg, setLocalBg,
+    localEffect, setLocalEffect,
+    bgRotation, setBgRotation,
+    backgroundImageUrl, setBackgroundImageUrl,
+    tileBG, setTileBG,
+    tileScreen, setTileScreen,
+    themeDragBar, setThemeDragBar,
+    iconScreenSize, setIconScreenSize,
+    iconSize, setIconSize,
+    weather, setWeather,
+    city, setCity,
+    Cel, setCel,
+  } = settingsHook;
+
+  const {
+    websocketConnection, setWebsocketConnection,
+    onlineUser,
+    chatData, setChatData,
+    loadedMessages, setLoadedMessages,
+    chatValue, setChatValue,
+    userNameValue, setUserNameValue,
+    KeyChatSession, setKeyChatSession,
+    sendDisable, setSendDisable,
+    chatDown,
+    ringMsn, setRingMsn,
+    allowNoti, setAllowNoti,
+    newMessage, setNewMessage,
+    notiOn, setNotiOn,
+    clearNotiTimeOut, setClearNotiTimeOut,
+    endOfMessagesRef,
+    connectWebSocket,
+    getChat,
+    createChat,
+    ringMsnOff,
+  } = chatHook;
+
+  const {
+    login, setLogin,
+    loading, setLoading,
+    windowsShutDownAnimation, setWindowsShutDownAnimation,
+    shutdownWindow, setShutdownWindow,
+    detectMouse, setDetectMouse,
+    isTouchDevice, setIsTouchDevice,
+    startActive, setStartActive,
+    time, setTime,
+    regErrorPopUp, setRegErrorPopUp,
+    regErrorPopUpVal, setRegErrorPopUpVal,
+    ErrorPopup, setErrorPopup,
+    newsPopup, setNewsPopup,
+    runCatVideo, setRunCatVideo,
+    chatBotActive, setChatBotActive,
+    clippyUsername, setClippyUsername,
+    clippySong, setClippySong,
+    clippySendemail, setClippySendemail,
+    clippyThanks, setClippyThanks,
+    clippyTouched, setClippyTouched,
+    randomClippyPopup, setRandomClippyPopup,
+    clippyIndex, setClippyIndex,
+    showClippy, setShowClippy,
+    ClearTOdonttouch,
+    ClearTOSongfunction,
+    ClearTOclippySendemailfunction,
+    ClearTOclippyThanksYouFunction,
+    ClearTOclippyUsernameFunction,
+    firstTimoutShowclippy,
+    RandomTimeoutShowClippy,
+    SecondRandomTimeoutShowClippy,
+  } = systemHook;
+
+  const {
+    desktopIcon, setDesktopIcon,
+    UserCreatedFolder, setUserCreatedFolder,
+    UserCreatedFolderRef,
+    itemIsBeingDeleted, setItemIsBeingDeleted,
+    itemBeingSelected, setItemBeingSelected,
+    currentRightClickFolder, setCurrentRightClickFolder,
+    inFolder, setInFolder,
+    refresh, setRefresh,
+    key, setKey,
+    sortedIcon, setSortedIcon,
+    sortIconTrigger, setSortIconTrigger,
+    deleteIcon, setDeleteIcon,
+    dragging, setDragging,
+    draggedIcon, setDraggedIcon,
+    dropTargetFolder, setDropTargetFolder,
+    DesktopRef,
+    ProjectFolderRef,
+    ResumeFolderRef,
+    BinRef,
+    DiskRef,
+    PictureRef,
+    UtilityRef,
+    refBeingClicked,
+    undo, setUndo,
+    selectedFolder, setSelectedFolder,
+    currentFolder, setCurrentFolder,
+    rightClickBin, setRightClickBin,
+    iconBeingRightClicked, setIconBeingRightClicked,
+    rightClickIcon, setRightClickIcon,
+    rightClickDefault, setRightClickDefault,
+    rightClickPosition, setRightClickPosition,
+    timerRef,
+    tap, setTap,
+    lastTapTime, setLastTapTime,
+    currentPhoto, setCurrentPhoto,
+    allPicture,
+    sortDesktopIcons,
+  } = desktopStateHook;
+
+  // Local states that haven't been moved yet
   const [installIcon, setInstallIcon] = useState(0)
-  const [currentRightClickFolder, setCurrentRightClickFolder] = useState('Desktop')
-  const [ringMsn, setRingMsn] = useState(false)
   const [showChart, setShowChart] = useState(false)
   const [keyRef, setKeyRef] = useState(0)
-  const [localBg, setLocalBg] = useState(() => {
-    const prevBg = localStorage.getItem('background')
-    return prevBg? prevBg : null
-  })
-  const [localEffect, setLocalEffect] = useState(() => {
-    const prevEffect = localStorage.getItem('effect')
-    return prevEffect? prevEffect : null
-  })
-  const [websocketConnection, setWebsocketConnection] = useState(false)
-  const [Cel, setCel] = useState(true); // Celsius or Fahrenheit
-  const [weather, setWeather] = useState(() => {
-        const storedTempF = localStorage.getItem('tempF');
-        const storedIconCode = localStorage.getItem('iconCode');
-        if (storedTempF && storedIconCode) {
-            return { temp: JSON.parse(storedTempF), code: parseInt(storedIconCode) };
-        }
-        return null;
-    });
-
-  const [city, setCity] = useState(() => {
-        const storedCity = localStorage.getItem('city');
-        return storedCity ? JSON.parse(storedCity) : null;
-    });
-  const [bgRotation, setBgRotation] = useState(() => {
-  const saved = JSON.parse(localStorage.getItem('isWallpaperOn'));
-    if (saved?.bgRotation !== undefined) return saved.bgRotation;
-    localStorage.setItem('isWallpaperOn', JSON.stringify({ bgRotation: true }));
-    return true;
-  });
-
-  const [backgroundImageUrl, setBackgroundImageUrl] = useState('');
-  const [tileBG, setTileBG] = useState('#098684')
-  const [tileScreen, setTileScreen] = useState(false)
-  const [chatBotActive, setChatBotActive] = useState(false);
-  const [runCatVideo, setRunCatVideo] = useState(false)
-  const [newsPopup, setNewsPopup] = useState(false)
-  const [onlineUser, setOnlineUser] = useState(0)
-  const [sortedIcon, setSortedIcon] = useState([])
-  const [sortIconTrigger, setSortIconTrigger] = useState(0)
-  const [deleteIcon, setDeleteIcon] = useState(0)
-  const refBeingClicked = useRef(null)
+  // socket ref removed - chatService handles WebSocket connection
+  const [runItemBox, setRunItemBox] = useState(false)
+  const [RunInputVal, setRunInputVal] = useState('')
+  const [resumeStartBar, setResumejectStartBar] = useState(false)
+  const [projectStartBar, setProjectStartBar] = useState(false)
+  const [calenderToggle, setCalenderToggle] = useState(false)
+  const [reMountRun, setReMountRun] = useState(0)
+  const [projectUrl, setProjectUrl] = useState('')
   const maxZindexRef = useRef(2);
-  const [inFolder, setInFolder] = useState('')
-  const [refresh, setRefresh] = useState(0)
-  const timerRef = useRef(null); // time counter for long press
   const [binRestoreArr, setBinRestoreArr] = useState(() => {
     const getRestoreArr = localStorage.getItem('restoreArray');
     return getRestoreArr ? JSON.parse(getRestoreArr) : [];
   });
-  const [rightClickBin, setRightClickBin] = useState(false) // right click icon in bin folder
-  const [iconBeingRightClicked, setIconBeingRightClicked] = useState({}); // right click Icon
-  const [rightClickIcon, setRightClickIcon] = useState(false); // right click Icon
-  const [rightClickDefault, setRightClickDefault] = useState(false); // right click bg
-  const [rightClickPosition, setRightClickPosition] = useState({ x: 0, y: 0 });
-  const [loadedMessages, setLoadedMessages] = useState([]);
-  const [currentPhoto, setCurrentPhoto] = useState({});
-  const [regErrorPopUp, setRegErrorPopUp] = useState(false)
-  const [regErrorPopUpVal, setRegErrorPopUpVal] = useState('')
-  const [runItemBox, setRunItemBox] = useState(false)
-  const [RunInputVal, setRunInputVal] = useState('')
-  const [undo, setUndo] = useState(['MyComputer'])
-  const [selectedFolder, setSelectedFolder] = useState({label: 'MyComputer', img: imageMapping('MyComputer')})
-  const [currentFolder, setCurrentFolder] = useState('MyComputer')
-  const [loading, setLoading] = useState(true)
-  const [resumeStartBar, setResumejectStartBar] = useState(false)
-  const [projectStartBar, setProjectStartBar] = useState(false)
-  const [calenderToggle, setCalenderToggle] = useState(false)
-  const [iconScreenSize, setIconScreenSize] = useState(() => {
-    const savedIconSize = localStorage.getItem('iconSize');
-    return savedIconSize ? Number(savedIconSize) : 0
-  });
-  const [iconSize, setIconSize] = useState(false)
-  const [allowNoti, setAllowNoti] = useState(false)
-  const socket = useRef(null);
-  const [clearNotiTimeOut, setClearNotiTimeOut] = useState(null)
-  const [newMessage, setNewMessage] = useState('');
-  const [notiOn, setNotiOn] = useState(false);
-  const [chatDown, setChatDown] = useState(false)
-  const [key, setKey] = useState(0)
-  const [dragging, setDragging] = useState(false)
-  const DesktopRef = useRef(null);
-  const ProjectFolderRef = useRef(null);
-  const ResumeFolderRef = useRef(null);
-  const BinRef = useRef(null);
-  const DiskRef = useRef(null);
-  const PictureRef = useRef(null)
-  const UtilityRef = useRef(null)
-  const [draggedIcon, setDraggedIcon] = useState(null);
-  const [dropTargetFolder, setDropTargetFolder] = useState(null);
-  const [reMountRun, setReMountRun] = useState(0)
-  const [ErrorPopup, setErrorPopup] = useState(false)
-  const [themeDragBar, setThemeDragBar] = useState(() => localStorage.getItem('barcolor') || '#14045c')
-  const [login, setLogin] = useState(true) 
-  const [windowsShutDownAnimation, setWindowsShutDownAnimation] = useState(false)
-  const [detectMouse, setDetectMouse] = useState(false)
-  const endOfMessagesRef = useRef(null);
-  const [KeyChatSession, setKeyChatSession] = useState('')
-  const [sendDisable, setSendDisable] = useState(false)
-  const [userNameValue, setUserNameValue] = useState(() => {
-    return localStorage.getItem('username') || '';
-  });
-  const [chatValue, setChatValue] = useState('')
-  const [chatData, setChatData] = useState([])
-  const [shutdownWindow, setShutdownWindow] = useState(false)
-  const ClearTOdonttouch = useRef(null);
-  const ClearTOSongfunction = useRef(null);
-  const ClearTOclippySendemailfunction = useRef(null);
-  const ClearTOclippyThanksYouFunction = useRef(null);
-  const ClearTOclippyUsernameFunction = useRef(null);
-  const firstTimoutShowclippy = useRef(null);
-  const RandomTimeoutShowClippy = useRef(null);
-  const SecondRandomTimeoutShowClippy = useRef(null);
-  const [clippyUsername, setClippyUsername] = useState(false)
-  const [clippySong, setClippySong] = useState(false)
-  const [clippySendemail, setClippySendemail] = useState(false)
-  const [clippyThanks, setClippyThanks] = useState(false)
-  const [clippyTouched, setClippyTouched] = useState(false)
-  const [randomClippyPopup, setRandomClippyPopup] = useState(false)
-  const [clippyIndex, setClippyIndex] = useState(0)
-  const [showClippy, setShowClippy] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-  const [startActive, setStartActive] = useState(false);
-  const [time, setTime] = useState('');
-  const [tap, setTap] = useState([])
-  const [lastTapTime, setLastTapTime] = useState(0)
-  const [projectUrl, setProjectUrl] = useState('')
   const [MybioExpand, setMybioExpand] = useState(
   {
     expand: false, // fullscreen
@@ -225,18 +232,7 @@ function App() {
   const [photoOpenExpand, setPhotoOpenExpand] = useState(
   {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
-  const [desktopIcon, setDesktopIcon] = useState(() => {
-    const localItems = localStorage.getItem('icons');
-
-    const deleteIcon = ['Cat', 'AiAgent','Winamp','Paint','3dObject'];
-
-    const filteredItems = iconInfo.filter(item => !deleteIcon.includes(item.name));
-
-    const parsedItems = localItems ? JSON.parse(localItems) : filteredItems;
-
-  
-    return parsedItems;
-  });
+  // desktopIcon and setDesktopIcon are now from desktopStateHook
 
   const [MineSweeperExpand, setMineSweeperExpand] = useState(
   {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
@@ -271,36 +267,39 @@ function App() {
   const [btcShow, setBtcShow] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
-  const windowManager = useWindowManager();
+  // windowManager, UserCreatedFolder, UserCreatedFolderRef, and allPicture are now from hooks
 
-  const [UserCreatedFolder, setUserCreatedFolder] = useState(() => {
-  const localFolders = localStorage.getItem('userFolders');
-  const parsed = localFolders ? JSON.parse(localFolders) : [];
-    return parsed.map(folder => ({
-      ...folder,
-      id: folder.id || null,
-      expand: false,
-      show: false,
-      hide: false,
-      focusItem: false,
-      x: 0,
-      y: 0,
-      zIndex: 1,
-    }));
-  });
+  // Prepare window states object for hooks
+  const windowStates = {
+    setMybioExpand, MybioExpand,
+    setResumeExpand, ResumeExpand,
+    setProjectExpand, ProjectExpand,
+    setPictureExpand, pictureExpand,
+    setMailExpand, MailExpand,
+    setNftExpand, NftExpand,
+    setNoteExpand, NoteExpand,
+    setOpenProjectExpand, openProjectExpand,
+    setWinampExpand, WinampExpand,
+    setResumeFileExpand, ResumeFileExpand,
+    setMineSweeperExpand, MineSweeperExpand,
+    setMSNExpand, MSNExpand,
+    setBgSettingExpand, BgSettingExpand,
+    setRunExpand, RunExpand,
+    setMyComputerExpand, MyComputerExpand,
+    setPatchExpand, PatchExpand,
+    setPhotoOpenExpand, photoOpenExpand,
+    setBinExpand, BinExpand,
+    setPaintExpand, PaintExpand,
+    setUtilityExpand, UtilityExpand,
+    setTaskManagerExpand, TaskManagerExpand,
+    setStoreExpand, StoreExpand,
+    setBtcShow, btcShow,
+    setUserCreatedFolder
+  };
 
-  const UserCreatedFolderRef = useRef([]);
-
-    useEffect(() => { // REF for user created folder
-      // Ensure refs array matches folders
-      UserCreatedFolderRef.current = UserCreatedFolder.map(
-        (_, i) => UserCreatedFolderRef.current[i] || React.createRef()
-      );
-    }, [UserCreatedFolder]);
-  
-
-  
-    const allPicture = desktopIcon.filter(picture => picture.type === '.jpeg'); // photo open
+  // Initialize window and desktop hooks
+  const windowsHook = useWindows(windowStates, desktopStateHook.UserCreatedFolder, maxZindexRef);
+  const desktopHook = useDesktop(windowStates, desktopStateHook.allPicture);
 
   const textError = ( // error message
       <>
@@ -459,133 +458,15 @@ useEffect(() => {
 
 
 
-    const connectWebSocket = async () => {
-      return;
-      /*
-      try {
-
-        // Wake up the Render backend
-        await fetch('https://notebackend-wrqt.onrender.com/ping');
-
-        // Close existing socket if still open or connecting
-        if (socket.current && socket.current.readyState !== WebSocket.CLOSED) {
-          // Remove old listeners
-          socket.current.onopen = null;
-          socket.current.onclose = null;
-          socket.current.onerror = null;
-          socket.current.onmessage = null;
-
-          // Close and wait for complete shutdown
-          socket.current.close();
-
-          await new Promise(resolve => {
-            socket.current.onclose = () => {
-              setWebsocketConnection(false);
-              resolve();
-            };
-          });
-        }
-
-        // Create new WebSocket instance
-        socket.current = new WebSocket('wss://notebackend-wrqt.onrender.com');
-
-        socket.current.onopen = () => {
-          console.log('WebSocket connected');
-          getChat()
-          setWebsocketConnection(true);
-          setLoading(false);
-        };
-
-        socket.current.onmessage = (event) => {
-          const data = JSON.parse(event.data);
-
-          if (data.count !== undefined) {
-            setOnlineUser(data.count);
-          }
-
-          if (data.key) {
-            setKeyChatSession(data.key);
-          } 
-          if (data.ring) {
-            setRingMsn(true)
-          }
-          else if (data.name && data.chat) {
-            setChatData(prevData => [...prevData, data]);
-            setLoadedMessages(prev => [...prev, data]);
-            setAllowNoti(true);
-
-            setTimeout(() => {
-              endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-            }, 100);
-          }
-        };
-
-        socket.current.onerror = (error) => {
-          console.error('WebSocket error:', error);
-          setLoading(false);
-          setWebsocketConnection(false);
-        };
-
-        socket.current.onclose = () => {
-          console.log('🔌 WebSocket closed');
-          setWebsocketConnection(false);
-        };
-
-      } catch (err) {
-        console.error('WebSocket connection error:', err);
-        setLoading(false);
-        setWebsocketConnection(false);
-      }
-      */
-    };
-
+    // WebSocket connection logic is now in chatHook
     useEffect(() => {
       setLoading(true);
-      // connectWebSocket();
+      // connectWebSocket(); // Use chatHook.connectWebSocket() if needed
       setLoading(false);
-
-      return () => {
-        if (socket.current) {
-          socket.current.onopen = null;
-          socket.current.onclose = null;
-          socket.current.onerror = null;
-          socket.current.onmessage = null;
-          socket.current.close();
-          setWebsocketConnection(false);
-        }
-      };
     }, []);
 
 
-    useEffect(() => {
-      let invisibilityTimeout = null;
-
-      const handleVisibilityChange = () => {
-        if (document.visibilityState === 'hidden') {
-          // Start a 30s countdown to close socket
-          invisibilityTimeout = setTimeout(() => {
-            if (socket.current && socket.current.readyState === WebSocket.OPEN) {
-              console.log('User was invisible for 10s. Closing WebSocket.');
-              socket.current.close();
-              setWebsocketConnection(false);
-            }
-          }, 10000); 
-        } else {
-          // 
-          if (invisibilityTimeout) {
-            clearTimeout(invisibilityTimeout);
-            invisibilityTimeout = null;
-          }
-        }
-      };
-
-      document.addEventListener('visibilitychange', handleVisibilityChange);
-
-      return () => {
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-        if (invisibilityTimeout) clearTimeout(invisibilityTimeout);
-      };
-    }, []);
+    // WebSocket visibility handling can be moved to chatHook if needed
 
 
 
@@ -612,7 +493,7 @@ useEffect(() => {
 
 
 useEffect(() => { // touch support device === true
-  iconFocusIcon('') // make icon focus goes false
+  windowsHook.iconFocusIcon('', desktopStateHook.desktopIcon, setDesktopIcon) // make icon focus goes false
 
   const htmlElement = document.documentElement; //check if user is in frontend
   htmlElement.addEventListener('mouseenter', handleMouseSeen);
@@ -910,7 +791,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     StoreExpand, setStoreExpand,
     deletepermanently,
     currentRightClickFolder, setCurrentRightClickFolder,
-    ringMsnOff,
+    ringMsnOff: handleRingMsnOff,
     ringMsn, setRingMsn,
     showChart, setShowChart,
     setRegErrorPopUp, setRegErrorPopUpVal,
@@ -1024,18 +905,18 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     clippySongFunction,
     ClearTOSongfunction,
     ClearTOdonttouch,
-    ObjectState,
-    handleSetFocusItemTrue,
-    inlineStyleExpand,
-    inlineStyle,
-    iconFocusIcon,
-    deleteTap,
+    handleSetFocusItemTrue: windowsHook.handleSetFocusItemTrue,
+    inlineStyleExpand: windowsHook.inlineStyleExpand,
+    inlineStyle: windowsHook.inlineStyle,
+    iconFocusIcon: windowsHook.iconFocusIcon,
+    deleteTap: windowsHook.deleteTap,
+    ObjectState: windowsHook.ObjectState,
     shutdownWindow, setShutdownWindow,
     MineSweeperExpand, setMineSweeperExpand,
     MSNExpand, setMSNExpand,
     chatData, setChatData,
     chatValue, setChatValue,
-    createChat,
+    createChat: handleCreateChat,
     userNameValue, setUserNameValue,
     endOfMessagesRef,
     clippyUsername, setClippyUsername,
@@ -1052,7 +933,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     reMountRun, setReMountRun,
     ErrorPopup, setErrorPopup,
     remountRunPosition,
-    windowManager,
+    windowManager: windowsHook.windowManager,
   }
 
 
@@ -1203,16 +1084,16 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <Run/>
         <BTC/>
         {/* Managed Windows */}
-        {windowManager.windows.map(win => (
+        {windowsHook.windowManager.windows.map(win => (
           <Window
             key={win.id}
             {...win}
-            onClose={() => deleteTap(win.id)}
-            onMinimize={() => windowManager.toggleMinimize(win.id)}
-            onMaximize={() => windowManager.toggleMaximize(win.id)}
-            onFocus={() => windowManager.focusWindow(win.id)}
-            onDragStop={(id, data) => windowManager.updateWindowPos(id, { x: data.x, y: data.y })}
-            isFocused={win.zIndex === Math.max(...windowManager.windows.map(w => w.zIndex))}
+            onClose={() => windowsHook.deleteTap(win.id, desktopStateHook.tap, desktopStateHook.setTap)}
+            onMinimize={() => windowsHook.windowManager.toggleMinimize(win.id)}
+            onMaximize={() => windowsHook.windowManager.toggleMaximize(win.id)}
+            onFocus={() => windowsHook.windowManager.focusWindow(win.id)}
+            onDragStop={(id, data) => windowsHook.windowManager.updateWindowPos(id, { x: data.x, y: data.y })}
+            isFocused={win.zIndex === Math.max(...windowsHook.windowManager.windows.map(w => w.zIndex))}
           >
             {win.component === 'PoemContent' && <PoemContent {...win.props} />}
           </Window>
@@ -1304,31 +1185,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
    
   }
 
-
-  function sortDesktopIcons(iconArr) {
-    if (!Array.isArray(iconArr)) return [];
-
-    const lesserXItems = [];
-
-    // Sort icons by y value, and then by x value if y values are equal
-    const sortedIcons = [...iconArr].sort((a, b) => {
-        if (a.y === b.y) {
-            // Compare x values to determine sort order
-            if (a.x > b.x) {
-                // Push the item with the greater x value to the lesserXItems array
-                if (!lesserXItems.includes(a)) {
-                    lesserXItems.push(a);
-                }
-            }
-        }
-        return a.y - b.y; // Sort by y value
-    });
-
-    // Remove any items that were pushed to lesserXItems from the sorted array
-    const firstArr = sortedIcons.filter(item => !lesserXItems.includes(item));
-
-    return [...firstArr, ...lesserXItems]; // Append lesserXItems at the end
-}
+  // sortDesktopIcons is now from desktopStateHook
 
 
 
@@ -1346,7 +1203,7 @@ function handleDragStop(data, iconName, ref) {
           : icon
       );
         
-      const sorted = sortDesktopIcons(updatedIcons)
+      const sorted = desktopStateHook.sortDesktopIcons(updatedIcons)
       localStorage.setItem('icons', JSON.stringify(sorted));
       setSortedIcon(sorted) // saved sort icon to state to use when refresh
       return updatedIcons; // Return the updated state
@@ -1419,177 +1276,19 @@ function handleDrop(e, name, target, oldFolderID) {
       setDetectMouse(true)
     }
 
-
-    function ringMsnOff() {
-
-      if(socket.current) {
-        socket.current.send(JSON.stringify({ ring: true }));
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
-    }
-
-  
-    async function createChat() { // create chat
-      const filter = new Filter();
-  
-      setTimeout(() => {
-          setSendDisable(false);
-      }, 20000);
-  
-      setSendDisable(true);
-
-  
-      if (chatValue.trim().length === 0) {
-          setSendDisable(false);
-          return;
-      }
-  
-      const offendedWords = badword(); // imported another file
-      offendedWords.forEach(word => filter.addWords(word));
-  
-      const newChatVal = filter.clean(chatValue);
-      const payload = {
-          chat: newChatVal,
-          key: KeyChatSession,
-          mouse: detectMouse,
-          touch: isTouchDevice,
-          chatBotActive: chatBotActive,
-      };
-
-      if (userNameValue.trim().length < 1) {
-        payload.name = 'Anonymous'
-      }
-  
-      if (userNameValue.trim().length > 0) {
-          const cleanedName = filter.clean(userNameValue);
-          payload.name = cleanedName;
-      }
-  
-      // Send the payload via WebSocket
-      if (socket.current) { // Check if socket is initialized
-          socket.current.send(JSON.stringify(payload));
-          console.log(payload)
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
-  
-      // Clear the chat input field and reset sendDisable
-      setChatValue('');
-      setSendDisable(false);
-      console.log('Chat message sent:', payload);
-  }
+    // ringMsnOff, createChat, and getChat are now from chatHook
 
 
-// Function to fetch chat data
-async function getChat() {
-  setChatData('')
-  try {
-    const response = await axios.get(`https://notebackend4.onrender.com/chat/getchat/`, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
-      }
-    });
-    setChatDown(false)
-    setChatData(response.data.chat);
-    setLoadedMessages(response.data.chat.slice(-40))
-    // if(MSNExpand.show){
-    //   endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-    // }
-    // setKeyChatSession(response.data.key)
-  } catch (error) {
-    setChatDown(true)
-    console.error('Error fetching Chat:', error);
-  }
-}
-
-
-function ObjectState() {
-  return [
-   
-    { name: 'About',       setter: setMybioExpand,      usestate: MybioExpand,      color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
-    { name: 'Resume',      setter: setResumeExpand,     usestate: ResumeExpand,     color: 'rgba(65, 138, 68, 0.85)', size: 'small' },
-    { name: 'Project',     setter: setProjectExpand,    usestate: ProjectExpand,    color: 'rgba(211, 117, 0, 0.85)', size: 'small' },
-    { name: 'Picture',     setter: setPictureExpand,    usestate: pictureExpand,    color: 'rgba(85, 50, 148, 0.85)', size: 'large' },
-    { name: 'Mail',        setter: setMailExpand,       usestate: MailExpand,       color: 'rgba(178, 26, 77, 0.85)', size: 'small' },
-    { name: 'Nft',         setter: setNftExpand,        usestate: NftExpand,        color: 'rgba(142, 29, 126, 0.85)', size: 'small' },
-    { name: 'Note',        setter: setNoteExpand,       usestate: NoteExpand,       color: 'rgba(114, 81, 54, 0.85)', size: 'small' },
-    { name: 'AiAgent',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(82, 117, 132, 0.85)', size: 'small' },
-    { name: '3dObject',    setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
-    { name: 'Fortune',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(224, 88, 43, 0.85)', size: 'small' },
-    { name: 'Winamp',      setter: setWinampExpand,     usestate: WinampExpand,     color: 'rgba(105, 136, 145, 0.85)', size: 'small' },
-    { name: 'ResumeFile',  setter: setResumeFileExpand, usestate: ResumeFileExpand, color: 'rgba(133, 165, 67, 0.85)', size: 'small' },
-    { name: 'MineSweeper', setter: setMineSweeperExpand,usestate: MineSweeperExpand,color: 'rgba(187, 51, 48, 0.85)', size: 'small' },
-    { name: 'MSN',         setter: setMSNExpand,        usestate: MSNExpand,        color: 'rgba(52, 70, 143, 0.85)', size: 'small' },
-    { name: 'Internet',    setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
-    { name: 'Settings',    setter: setBgSettingExpand,  usestate: BgSettingExpand,  color: 'rgba(140, 140, 140, 0.85)', size: 'small' },
-    { name: 'Run',         setter: setRunExpand,        usestate: RunExpand,        color: 'rgba(86, 114, 122, 0.85)', size: 'small' },
-    { name: 'MyComputer',  setter: setMyComputerExpand, usestate: MyComputerExpand, color: 'rgba(31, 122, 206, 0.85)', size: 'small' },
-    { name: 'Patch',       setter: setPatchExpand,      usestate: PatchExpand,      color: 'rgba(86, 114, 122, 0.85)', size: 'small' },
-    { name: 'Photo',       setter: setPhotoOpenExpand,  usestate: photoOpenExpand,  color: 'rgba(0, 120, 93, 0.85)', size: 'small' },
-    { name: 'RecycleBin',  setter: setBinExpand,        usestate: BinExpand,        color: 'rgba(64, 135, 66, 0.85)', size: 'small' },
-    { name: 'Paint',       setter: setPaintExpand,      usestate: PaintExpand,      color: 'rgba(193, 178, 46, 0.85)', size: 'small' },
-    { name: 'Utility',     setter: setUtilityExpand,    usestate: UtilityExpand,    color: 'rgba(116, 85, 54, 0.85)', size: 'small' },
-    { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
-    { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
-    { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
-    
-    // Add user folders dynamically with individual state management
-    ...UserCreatedFolder.map(folder => ({
-      name: folder.name,
-      setter: (newState) => {
-        setUserCreatedFolder(prev => {
-          const updated = prev.map(f => 
-            f.id === folder.id 
-              ? { ...f, ...newState }
-              : f
-          );
-          localStorage.setItem("userFolders", JSON.stringify(updated));
-          return updated;
-        });
-      },
-      usestate: folder, // Pass the individual folder object
-      color: folder.color || 'rgba(255, 206, 84, 0.85)',
-      size: 'small',
-      type: 'userCreatedFolder' // Add type identifier
-    }))
-  ];
-}
-
-
-
-
-function iconFocusIcon(name) { // if focus on one, the rest goes unfocus
-
-  const allSetItems = ObjectState();
-
-  const passedName = name.toLowerCase().split(' ').join('');
-
-  const updateddesktopIcon = desktopIcon.map(icon => {
-    const iconName = icon.name.toLowerCase().split(' ').join('');
-    if ('focus' in icon) { // check if focus is in the object
-      return { ...icon, focus: iconName === passedName }; // return new focus if matched
-    }
-    return { ...icon, focus: false }; // return all false if no found
-  });
-  setDesktopIcon(updateddesktopIcon);
-
-  ///need to be fixed, this logic
-  allSetItems.forEach(item => { // set same to folder to distinct from iconName
-    const itemName = item.name.toLowerCase().split(' ').join('') + 'folder'
-      item.setter(prev => ({ ...prev, focus: passedName === itemName }));
-  });
-}
+// ObjectState, iconFocusIcon, handleSetFocusItemTrue, deleteTap, inlineStyleExpand, and inlineStyle are now from windowsHook
 
 function handleShow(name) {
   setRightClickDefault(false);
 
   if (name.startsWith('Poema')) {
-    if (!tap.includes(name)) {
-      setTap(prevTap => [...prevTap, name]);
+    if (!desktopStateHook.tap.includes(name)) {
+      desktopStateHook.setTap(prevTap => [...prevTap, name]);
     }
-    windowManager.openWindow({
+    windowsHook.windowManager.openWindow({
       id: name,
       title: name,
       icon: file4, 
@@ -1602,11 +1301,11 @@ function handleShow(name) {
   if(name === '' || !name) return;
 
   const lowerCaseName = name.toLowerCase().split(' ').join('');
-  const allSetItems = ObjectState();
+  const allSetItems = windowsHook.ObjectState();
 
   const itemExists = allSetItems.some(item => item.name.toLowerCase().split(' ').join('') === lowerCaseName);
 
-  const pictureMatch = allPicture.find(picture => name.includes(picture.name));
+  const pictureMatch = desktopStateHook.allPicture.find(picture => name.includes(picture.name));
   
   if (pictureMatch) {
     handleDoubleClickPhotoOpen(name, setCurrentPhoto);
@@ -1685,13 +1384,13 @@ function handleShow(name) {
 
   PatchExpand ? null : setTileScreen(false);
   
-  if(tap.includes(name)) return;
+  if(desktopStateHook.tap.includes(name)) return;
   setStartActive(false);
 
   const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin'];
   if (notToOpenList.includes(name)) return;
 
-  setTap(prevTap => [...prevTap, name]);
+  desktopStateHook.setTap(prevTap => [...prevTap, name]);
   setDesktopIcon(prevIcons => prevIcons.map(icon => ({...icon, focus: false})));
 }
 
@@ -1700,10 +1399,10 @@ function handleShowMobile(name) {
   setRightClickDefault(false);
 
   if (name.startsWith('Poema')) {
-    if (!tap.includes(name)) {
-      setTap(prevTap => [...prevTap, name]);
+    if (!desktopStateHook.tap.includes(name)) {
+      desktopStateHook.setTap(prevTap => [...prevTap, name]);
     }
-    windowManager.openWindow({
+    windowsHook.windowManager.openWindow({
       id: name,
       title: name,
       icon: file4, 
@@ -1721,11 +1420,11 @@ function handleShowMobile(name) {
   
     const lowerCaseName = name.toLowerCase().split(' ').join('');
   
-    const allSetItems = ObjectState() // call all usestate object
+    const allSetItems = windowsHook.ObjectState() // call all usestate object
   
-    const itemExists = allSetItems.some(item => item.name.toLowerCase().split(' ').join('') === lowerCaseName);
-  
-    const pictureMatch = allPicture.find(picture => name.includes(picture.name));
+  const itemExists = allSetItems.some(item => item.name.toLowerCase().split(' ').join('') === lowerCaseName);
+
+  const pictureMatch = desktopStateHook.allPicture.find(picture => name.includes(picture.name));
     
     if (pictureMatch) {
       handleDoubleClickPhotoOpen(name, setCurrentPhoto);
@@ -1797,13 +1496,13 @@ function handleShowMobile(name) {
     });
     PatchExpand ? null : setTileScreen(false)
 
-    if(tap.includes(name)) return;
+    if(desktopStateHook.tap.includes(name)) return;
     setStartActive(false)
   
     const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin'];
     if (notToOpenList.includes(name)) return;
   
-    setTap(prevTap => [...prevTap, name]);
+    desktopStateHook.setTap(prevTap => [...prevTap, name]);
     setDesktopIcon(prevIcons => prevIcons.map(icon => ({...icon, focus: false})));
   
   }
@@ -1851,150 +1550,13 @@ function handleShowMobile(name) {
     handleClippyFunction(setClippyUsername, ClearTOclippyUsernameFunction, allSetters);
   }
 
-  function handleSetFocusItemTrue(name) {
-    const LowerCaseName = name.toLowerCase().split(' ').join('');
-    const setState = ObjectState();
-
-    const newZIndex = (maxZindexRef.current || 0) + 1;
-
-    setState.forEach((item) => {
-      const itemName = item.name.toLowerCase();
-
-      if (itemName === LowerCaseName) {
-        if (item.type === 'userCreatedFolder') {
-          item.setter({
-            focusItem: true,
-            zIndex: newZIndex,
-          });
-        } else {
-          item.setter((prev) => ({
-            ...prev,
-            focusItem: true,
-            zIndex: newZIndex,
-          }));
-        }
-        maxZindexRef.current = newZIndex;
-      } else {
-        if (item.type === 'userCreatedFolder') {
-          item.setter({ focusItem: false });
-        } else {
-          item.setter((prev) => ({ ...prev, focusItem: false }));
-        }
-      }
-    });
-    
-    // reset desktop icons focus
-    setDesktopIcon(prevIcons =>
-      prevIcons.map(icon => ({ ...icon, focus: false }))
-    );
-  }
-
-  function deleteTap(name) {
-    if (name.startsWith('Poema')) {
-      windowManager.closeWindow(name);
-      setTap(prevTap => prevTap.filter(item => item !== name));
-      return;
-    }
-
-    const lowerCaseName = name.toLowerCase().split(' ').join('');
-    const setState = ObjectState();
-
-    setState.forEach((item) => {
-      const itemName = item.name.toLowerCase();
-      if (itemName === lowerCaseName) {
-        if (item.type === 'userCreatedFolder') {
-            item.setter({ hide: true, show: false, focusItem: false });
-        } else {
-            item.setter(prev => ({ ...prev, hide: true, show: false, focusItem: false }));
-        }
-      }
-    });
-
-    setTap(prevTap => prevTap.filter(item => item !== name));
-  }
+  // handleSetFocusItemTrue, deleteTap, inlineStyleExpand, and inlineStyle are now from windowsHook
 
 
 
 
-  function inlineStyleExpand (name) {
-    const passedName = name.split(' ').join('').toLowerCase();
-    const setState = ObjectState();
+  // inlineStyleExpand and inlineStyle are now from windowsHook
 
-    const item = setState.find(item => {
-      const itemName = item.name.split(' ').join('').toLowerCase();
-      return itemName === passedName;
-    });
-
-    if (item) {
-      return {
-        display: item.usestate.show ? 'block' : '',
-        maxWidth: 'none',
-        width: '100%',
-        height: 'calc(100% - 37px)',
-        left: `${item.usestate.x <= 0 ? Math.abs(item.usestate.x) * 2 + item.usestate.x : -item.usestate.x}px`,
-        top: `${item.usestate.y <= 0 ? Math.abs(item.usestate.y) * 2 + item.usestate.y : -item.usestate.y}px`,
-        opacity: item.usestate.hide ? '0' : '1',
-        zIndex: item.usestate.hide ? '-1' : (item.usestate.focusItem ? '999' : item.usestate.zIndex),
-        pointerEvents: item.usestate.hide ? 'none' : 'auto',
-        resize: item.usestate.expand ? 'none' : ''
-      };
-    }
-    return {};
-  }
-
-  function inlineStyle(name) {
-    const setState = ObjectState();
-    const passedName = name.split(' ').join('').toLowerCase();
-
-    const item = setState.find(item => {
-        const itemName = item.name.split(' ').join('').toLowerCase();
-        return itemName === passedName;
-    });
-
-    if (item) {
-        return {
-            display: item.usestate.show ? 'block' : '',
-            opacity: item.usestate.hide ? '0' : '1',
-            zIndex: item.usestate.hide ? '-1' : (item.usestate.focusItem ? '999' : item.usestate.zIndex),
-            pointerEvents: item.usestate.hide ? 'none' : 'auto',
-        };
-    }
-
-    return {};
-}
-
-  function deleteTap(name) {
-
-    const setState = ObjectState();
-    const passedName = name.toLowerCase().split(' ').join('');
-
-    setState.forEach(item => {
-      const itemName = item.name.toLowerCase().split(' ').join('');
-
-      if (itemName === passedName) {
-        item.setter(prev => ({
-          ...prev,
-          show: false,
-          expand: false,
-          hide: false
-        }));
-
-      if(item.type === 'userCreatedFolder') { // delete from user created folder folders
-          item.setter({
-            show: false, 
-            focusItem: false, 
-            hide: true, 
-            zIndex: maxZindexRef.current + 1
-          });
-        }
-        setTap(prevTap => prevTap.filter(tapItem => { // get prevTap to prevent error
-          const tapItemName = tapItem.toLowerCase().split(' ').join('');
-          return tapItemName !== passedName;
-        }));
-      }
-    });
-
-  }
 }
 
 export default App

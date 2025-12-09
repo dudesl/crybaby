@@ -1,5 +1,6 @@
 import { useEffect, useRef, useContext, useState } from 'react';
 import UseContext from '../Context'
+import { useWindows } from '../core/context';
 import { motion, AnimatePresence  } from 'framer-motion';
 import startIcon from '../assets/95icon.png';
 import run from '../assets/run.png';
@@ -73,14 +74,16 @@ export default function Footer() {
         clippySong,
         ClearTOdonttouch,
         handleDoubleClickEnterLink,
-        ObjectState,
         setShutdownWindow,
         ClearTOclippyUsernameFunction,
         clippyUsername,
         windowManager,
-     } = useContext(UseContext);
+      } = useContext(UseContext);
 
-     
+      // Get ObjectState from WindowContext (removed from UseContext to avoid duplication)
+      const { ObjectState } = useWindows();
+
+      
      const footerItems = [
         {
             className: "project",

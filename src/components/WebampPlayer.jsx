@@ -2,18 +2,21 @@ import { useEffect, useRef, useContext, useState } from 'react';
 import UseContext from '../Context'
 import Webamp from 'webamp';
 import mp3 from '../assets/never-gonna-give-you-up.mp3';
+import { useWindows } from '../core/context';
 
 const WebampPlayer = () => {
 
     const [focus, setFocus] = useState(false)
 
     const { 
-        ObjectState,
         maxZindexRef,
         WinampExpand, setWinampExpand,
 
         deleteTap,
       } = useContext(UseContext);
+
+    // Get ObjectState from WindowContext
+    const { ObjectState } = useWindows();
 
     const appRef = useRef(null);
 
