@@ -6,6 +6,7 @@ import { useSystem } from './core/hooks/useSystem';
 import { useDesktopState } from './core/desktop/useDesktopState';
 import { useWindows } from './core/hooks/useWindows';
 import { useDesktop } from './core/hooks/useDesktop';
+import { WindowProvider } from './core/context/WindowContext';
 import Footer from './components/Footer';
 import Store from './components/Store';
 import Dragdrop from './components/desktop/Dragdrop';
@@ -298,8 +299,19 @@ function App() {
   };
 
   // Initialize window and desktop hooks
-  const windowsHook = useWindows(windowStates, desktopStateHook.UserCreatedFolder, maxZindexRef);
-  const desktopHook = useDesktop(windowStates, desktopStateHook.allPicture);
+  const windowsHook = useWindows(windowStates, desktopStateHook.UserCreatedFolder, maxZindexRef, tap, setTap, desktopIcon, setDesktopIcon);
+  const desktopHook = useDesktop(windowStates, desktopStateHook.allPicture, {
+    setTileScreen,
+    maxZindexRef,
+    PatchExpand,
+    setRegErrorPopUp,
+    setRegErrorPopUpVal,
+    setOpenProjectExpand,
+    setProjectUrl,
+    setBinRestoreArr,
+    setStartActive,
+    file4
+  });
 
   const textError = ( // error message
       <>
@@ -323,12 +335,14 @@ function App() {
 
   useEffect(() => { // force user to update version by clearing their local storage!
     setTimeout(() => {
-      handleShow('Patch');
+      desktopHook.handleShow('Patch');
     }, 2500);
     
+    // Check if Store icon exists to verify data integrity
     if(!desktopIcon.find(icon => icon.name === 'Store')) {
-      localStorage.clear();
-      location.reload();
+        console.warn("Store icon missing - potential data corruption. Clearing corrupted storage.");
+        localStorage.clear();
+        // location.reload(); // Removed to prevent infinite loop
     }
   },[])
 
@@ -493,7 +507,7 @@ useEffect(() => {
 
 
 useEffect(() => { // touch support device === true
-  windowsHook.iconFocusIcon('', desktopStateHook.desktopIcon, setDesktopIcon) // make icon focus goes false
+  windowsHook.iconFocusIcon('') // make icon focus goes false
 
   const htmlElement = document.documentElement; //check if user is in frontend
   htmlElement.addEventListener('mouseenter', handleMouseSeen);
@@ -519,269 +533,8 @@ useEffect(() => { // touch support device === true
 }, []);
 
 
-const handleOnDrag = (name, ref, type) => () => {
-  setDragging(true)
-  const iconRef = ref
-  if (iconRef && ResumeFolderRef.current && ProjectFolderRef.current) {
-    const BinRect = BinRef.current.getBoundingClientRect();
-    const iconRect = iconRef.getBoundingClientRect();
-    const resumeFolderRect = ResumeFolderRef.current.getBoundingClientRect();
-    const projectFolderRect = ProjectFolderRef.current.getBoundingClientRect();
-    const desktopRect = DesktopRef.current.getBoundingClientRect();
-    const diskRect = DiskRef.current.getBoundingClientRect();
-    const PictureRect = PictureRef.current.getBoundingClientRect();
-    const UtilityRect = UtilityRef.current.getBoundingClientRect();
-  
 
-    const offset = 55;
 
-    if(name === 'MyComputer' || name === 'RecycleBin') return; // prevent MyComputer from being dragged into folder
-
-    // Check for intersection with UserCreated folders
-    for (let i = 0; i < UserCreatedFolderRef.current.length; i++) {
-      const ref = UserCreatedFolderRef.current[i];
-      if (ref && ref.current) {
-        const folderRect = ref.current.getBoundingClientRect();
-
-        if (
-          iconRect.left < folderRect.right - offset &&
-          iconRect.right > folderRect.left + offset &&
-          iconRect.top < folderRect.bottom - offset &&
-          iconRect.bottom > folderRect.top + offset
-        ) {
-          if (name === UserCreatedFolder[i].name) continue; // avoid self-drop
-          setDropTargetFolder(UserCreatedFolder[i].name);
-          return; // stop once matched
-        }
-      }
-}
-    // utility
-    if (
-      iconRect.left < UtilityRect.right - offset &&
-      iconRect.right > UtilityRect.left + offset &&
-      iconRect.top < UtilityRect.bottom - offset &&
-      iconRect.bottom > UtilityRect.top + offset
-    ) {
-      if(name === 'Utility') return;
-      setDropTargetFolder('Utility');
-    }
-
-    else if (
-      iconRect.left < BinRect.right - offset &&
-      iconRect.right > BinRect.left + offset &&
-      iconRect.top < BinRect.bottom - offset &&
-      iconRect.bottom > BinRect.top + offset
-    ) {
-      if(name === 'RecycleBin') return;
-      setDropTargetFolder('RecycleBin');
-    }
-    
-    // Check for intersection with the Picture folder
-    else if (
-      iconRect.left < PictureRect.right - offset &&
-      iconRect.right > PictureRect.left + offset &&
-      iconRect.top < PictureRect.bottom - offset &&
-      iconRect.bottom > PictureRect.top + offset
-    ) {
-      if(name === 'Picture') return;
-      setDropTargetFolder('Picture');
-    }
-    
-    // Check for intersection with the Resume folder
-    else if (
-      iconRect.left < resumeFolderRect.right - offset &&
-      iconRect.right > resumeFolderRect.left + offset &&
-      iconRect.top < resumeFolderRect.bottom - offset &&
-      iconRect.bottom > resumeFolderRect.top + offset
-    ) {
-      if(name === 'Resume') return;
-      setDropTargetFolder('Resume');
-    }
-    // Check for intersection with the Project folder
-    else if (
-      iconRect.left < projectFolderRect.right - offset &&
-      iconRect.right > projectFolderRect.left + offset &&
-      iconRect.top < projectFolderRect.bottom - offset &&
-      iconRect.bottom > projectFolderRect.top + offset
-    ) {
-      if(name === 'Project') return;
-      setDropTargetFolder('Project');
-    }
-    // Check for intersection with the Disk 
-    else if (
-      iconRect.left < diskRect.right - offset &&
-      iconRect.right > diskRect.left + offset &&
-      iconRect.top < diskRect.bottom - offset &&
-      iconRect.bottom > diskRect.top + offset
-    ) { 
-      // check within MyComputer
-      if (name === 'MyComputer') return;
-      // add new folder in this array
-      const validFolders = ['DiskC', 'DiskD', 'Resume', 'Project', 'Picture', 'RecycleBin', 'Utility', ...UserCreatedFolder.map(item => item.name)];
-      if (validFolders.includes(currentFolder)) {
-        setDropTargetFolder(currentFolder);
-      }
-    }
-    else if (
-      iconRect.left < desktopRect.right &&
-      iconRect.right > desktopRect.left &&
-      iconRect.top < desktopRect.bottom &&
-      iconRect.bottom > desktopRect.top
-    ) {
-      setDropTargetFolder('Desktop');
-    }
-    // Default case if not intersecting with any folder
-    else {
-      setDropTargetFolder('Desktop');
-    }
-  }
-};
-
-function handleShowInfolder(name, type) { //important handleshow for in folder
-
-  setRightClickDefault(false);
-
-  //  const lowerCaseName = name.toLowerCase().split(' ').join('');
-
-    if (name === 'Hard Disk (C:)') {
-      setCurrentFolder('DiskC')
-      setSelectedFolder({label: 'Hard Disk (C:)', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'DiskC'])
-      return;
-    }
-  
-    if (name === 'Hard Disk (D:)') {
-      setCurrentFolder('DiskD')
-      setSelectedFolder({label: 'Hard Disk (D:)', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'DiskD'])
-      return;
-    }
-
-    if (name === 'Resume') {
-      setCurrentFolder('Resume')
-      setSelectedFolder({label: 'Resume', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Resume'])
-      return;
-    }
-
-    if (name === 'Project') {
-      setCurrentFolder('Project')
-      setSelectedFolder({label: 'Project', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Project'])
-      return;
-    }
-
-    if (name === 'Picture') {
-      setCurrentFolder('Picture')
-      setSelectedFolder({label: 'Picture', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Picture'])
-      return;
-    }
-
-    if (name === 'Utility') {
-      setCurrentFolder('Utility')
-      setSelectedFolder({label: 'Utility', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Utility'])
-      return;
-    } 
-    
-
-    if(type === 'folder') {
-      setCurrentFolder(name)
-      setSelectedFolder({label: name, img: imageMapping('Project')})
-      setUndo(prev => [...prev, name])
-      return;
-    }
-
-    handleShow(name)
-}
-
-function handleShowInfolderMobile(name, type) { //important handleshow for in folder
-
-  setRightClickDefault(false);
-
-  const now = Date.now()
-  
-
-  if (now - lastTapTime < 300) {
-
-    if (name === 'Hard Disk (C:)') {
-      setTimeout(() => { // set time out for dom to be able to remove and prevent ghost touch
-        setCurrentFolder('DiskC')
-      }, 100);
-      setSelectedFolder({label: 'Hard Disk (C:)', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'DiskC'])
-      return;
-    }
-  
-    if (name === 'Hard Disk (D:)') {
-      setTimeout(() => {
-        setCurrentFolder('DiskD') 
-      }, 100);
-      setSelectedFolder({label: 'Hard Disk (D:)', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'DiskD'])
-      return;
-    }
-
-    if (name === 'Resume') {
-      setTimeout(() => {
-        setCurrentFolder('Resume')
-      }, 100);
-      setSelectedFolder({label: 'Hard Disk (D:)', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Resume'])
-      return;
-    }
-
-    if (name === 'Resume') {
-      setTimeout(() => {
-        setCurrentFolder('Resume')
-      }, 100);
-      setSelectedFolder({label: 'Resume', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Resume'])
-      return;
-    }
-
-    if (name === 'Project') {
-      setTimeout(() => {
-        setCurrentFolder('Project')
-      }, 100);
-      setSelectedFolder({label: 'Project', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Project'])
-      return;
-    }
-
-    if (name === 'Picture') {
-      setTimeout(() => {
-        setCurrentFolder('Picture')
-      }, 100);
-      setSelectedFolder({label: 'Picture', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Picture'])
-      return;
-    }
-
-    if (name === 'Utility') {
-      setTimeout(() => {
-        setCurrentFolder('Utility')
-      }, 100);
-      setSelectedFolder({label: 'Utility', img: imageMapping(name)})
-      setUndo(prev => [...prev, 'Utility'])
-      return;
-    }
-
-    if(type === 'folder') {
-      setTimeout(() => {
-        setCurrentFolder(name)
-      }, 100);
-      setSelectedFolder({label: name, img: imageMapping('Project')})
-      setUndo(prev => [...prev, name])
-      return;
-    }
-
-    handleShowMobile(name)
-
-  }
-  setLastTapTime(now)
-}
 
 
   const contextValue = {
@@ -791,7 +544,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     StoreExpand, setStoreExpand,
     deletepermanently,
     currentRightClickFolder, setCurrentRightClickFolder,
-    ringMsnOff: handleRingMsnOff,
+    ringMsnOff,
     ringMsn, setRingMsn,
     showChart, setShowChart,
     setRegErrorPopUp, setRegErrorPopUpVal,
@@ -825,7 +578,8 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     binRestoreArr, setBinRestoreArr,
     rightClickBin, setRightClickBin,
     inFolder, setInFolder,
-    handleShowInfolderMobile, handleShowInfolder,
+    handleShowInfolderMobile: desktopHook.handleShowInfolderMobile,
+    handleShowInfolder: desktopHook.handleShowInfolder,
     handleMobileLongPress,
     iconBeingRightClicked, setIconBeingRightClicked,
     rightClickIcon, setRightClickIcon, 
@@ -855,15 +609,15 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     newMessage, setNewMessage,
     notiOn, setNotiOn,
     chatDown,
-    handleDragStop,
+    handleDragStop: desktopHook.handleDragStop,
     key, setKey,
     dragging, setDragging,
-    handleOnDrag,
+    handleOnDrag: desktopHook.handleOnDrag,
     DesktopRef,
     ProjectFolderRef,
     ResumeFolderRef,
     DiskRef,
-    handleDrop,
+    handleDrop: desktopHook.handleDrop,
     dropTargetFolder, setDropTargetFolder,
     draggedIcon, setDraggedIcon,
     startActive, setStartActive,
@@ -874,7 +628,8 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     imageMapping,
     lastTapTime, setLastTapTime,
     ResumeExpand, setResumeExpand,
-    handleShow, handleShowMobile,
+    handleShow: desktopHook.handleShow,
+    handleShowMobile: desktopHook.handleShowMobile,
     StyleHide,
     isTouchDevice, setIsTouchDevice,
     ProjectExpand, setProjectExpand,
@@ -916,7 +671,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     MSNExpand, setMSNExpand,
     chatData, setChatData,
     chatValue, setChatValue,
-    createChat: handleCreateChat,
+    createChat: createChat,
     userNameValue, setUserNameValue,
     endOfMessagesRef,
     clippyUsername, setClippyUsername,
@@ -943,18 +698,22 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
       setLoading(true)
     }
     return(
-      <UserContext.Provider value={contextValue}>
-        <Login/>
-        <WindowsDragLogin/>
-      </UserContext.Provider>
+      <WindowProvider value={windowsHook}>
+        <UserContext.Provider value={contextValue}>
+          <Login/>
+          <WindowsDragLogin/>
+        </UserContext.Provider>
+      </WindowProvider>
     )
   }
 
   if(windowsShutDownAnimation) {
     return(
-      <UserContext.Provider value={contextValue}>
-        <WindowsShutdown/>
-      </UserContext.Provider>
+      <WindowProvider value={windowsHook}>
+        <UserContext.Provider value={contextValue}>
+          <WindowsShutdown/>
+        </UserContext.Provider>
+      </WindowProvider>
     )
   }
 
@@ -992,8 +751,9 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
 
   return (
     <>
-      <UserContext.Provider value={contextValue}>
-      <WindowsDragLogin/>
+      <WindowProvider value={windowsHook}>
+        <UserContext.Provider value={contextValue}>
+          <WindowsDragLogin/>
       {regErrorPopUp && (
         <ErrorBtn
             themeDragBar={themeDragBar}
@@ -1088,7 +848,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
           <Window
             key={win.id}
             {...win}
-            onClose={() => windowsHook.deleteTap(win.id, desktopStateHook.tap, desktopStateHook.setTap)}
+            onClose={() => windowsHook.deleteTap(win.id)}
             onMinimize={() => windowsHook.windowManager.toggleMinimize(win.id)}
             onMaximize={() => windowsHook.windowManager.toggleMaximize(win.id)}
             onFocus={() => windowsHook.windowManager.focusWindow(win.id)}
@@ -1100,7 +860,8 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         ))}
         <Dragdrop/>
         <Footer/>
-      </UserContext.Provider>
+        </UserContext.Provider>
+      </WindowProvider>
     </>
   )
   
@@ -1189,81 +950,9 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
 
 
 
-function handleDragStop(data, iconName, ref) {
-  // Capture the actual viewport position of the dragged icon
-  const iconElement = ref; // Get the icon ref using its name
-
-  if (iconElement) {
-    const { x, y } = iconElement.getBoundingClientRect();
-    setDesktopIcon(prevIcons => {
-      // Create updatedIcons based on the previous state
-      const updatedIcons = prevIcons.map(icon =>
-        icon.name === iconName
-          ? { ...icon, x: x, y: y }
-          : icon
-      );
-        
-      const sorted = desktopStateHook.sortDesktopIcons(updatedIcons)
-      localStorage.setItem('icons', JSON.stringify(sorted));
-      setSortedIcon(sorted) // saved sort icon to state to use when refresh
-      return updatedIcons; // Return the updated state
-    });
-  }
-}
 
 
 
-function handleDrop(e, name, target, oldFolderID) {
-  setDragging(false)
-  e.preventDefault();
-  e.stopPropagation();
-
-  if (!target || name === target) return; // Exit if folder is empty or same as the icon
-
-  const droppedIcon = desktopIcon.find(icon => icon.name === name);
-  
-
-
-  if(droppedIcon.folderId === target) {
-    setKey(prev => prev + 1)
-
-    return; // make sure its not in the same folder
-  }
-
-
-  if (target === 'RecycleBin') {
-    setBinRestoreArr(prevArr => {
-      const updatedArr = [
-        ...prevArr,
-        {
-          name: name,
-          OldFolder: oldFolderID
-        }
-      ];
-      localStorage.setItem('restoreArray', JSON.stringify(updatedArr));
-      return updatedArr; 
-    });
-  } else {
-    setBinRestoreArr(prev => {
-      const updatedArr = prev.filter(item => item.name !== name);
-      localStorage.setItem('restoreArray', JSON.stringify(updatedArr));
-      return updatedArr;
-    });
-  }
-  
-
-  if (droppedIcon) {
-      setDesktopIcon(prevIcons => {
-          const updatedIcons = prevIcons.filter(icon => icon.name !== droppedIcon.name);
-          const newIcon = { ...droppedIcon, folderId: target };
-          setDropTargetFolder('')
-          setDraggedIcon('');
-          setKey(prev => prev + 1) //make folder icon by re-mount
-          localStorage.setItem('icons', JSON.stringify([...updatedIcons, newIcon]));
-          return [...updatedIcons, newIcon];
-      });
-  }
-}
 
     function remountRunPosition() { // make Run go back to the original position by remounting draggable by changing key
       if(!RunExpand.show && !ErrorPopup) {
@@ -1281,233 +970,7 @@ function handleDrop(e, name, target, oldFolderID) {
 
 // ObjectState, iconFocusIcon, handleSetFocusItemTrue, deleteTap, inlineStyleExpand, and inlineStyle are now from windowsHook
 
-function handleShow(name) {
-  setRightClickDefault(false);
 
-  if (name.startsWith('Poema')) {
-    if (!desktopStateHook.tap.includes(name)) {
-      desktopStateHook.setTap(prevTap => [...prevTap, name]);
-    }
-    windowsHook.windowManager.openWindow({
-      id: name,
-      title: name,
-      icon: file4, 
-      component: 'PoemContent',
-      props: { poemName: name }
-    });
-    return;
-  }
-
-  if(name === '' || !name) return;
-
-  const lowerCaseName = name.toLowerCase().split(' ').join('');
-  const allSetItems = windowsHook.ObjectState();
-
-  const itemExists = allSetItems.some(item => item.name.toLowerCase().split(' ').join('') === lowerCaseName);
-
-  const pictureMatch = desktopStateHook.allPicture.find(picture => name.includes(picture.name));
-  
-  if (pictureMatch) {
-    handleDoubleClickPhotoOpen(name, setCurrentPhoto);
-    handleShow('Photo');
-    return;
-  }
-
-  if (!itemExists) {
-    setRegErrorPopUp(true);
-    setRegErrorPopUpVal(name);
-    return;
-  }
-
-  allSetItems.forEach((item) => {
-    const itemName = item.name.toLowerCase().trim();
-
-    if(itemName === lowerCaseName) {
-      setTimeout(() => {
-        if(item.type === 'userCreatedFolder') {
-          // Handle user-created folders
-          item.setter({
-            show: true, 
-            focusItem: true, 
-            hide: false, 
-            zIndex: maxZindexRef.current + 1
-          });
-        } else {
-          // Handle static folders
-          item.setter(prev => ({
-            ...prev, 
-            show: true, 
-            focusItem: true, 
-            hide: false, 
-            zIndex: maxZindexRef.current + 1
-          }));
-        }
-        maxZindexRef.current += 1;
-      }, 100);
-      
-      // Your existing special cases...
-      if(lowerCaseName === 'mail') clippySendemailfunction();
-      if(lowerCaseName === 'winamp') clippySongFunction();
-      if(lowerCaseName === 'msn') clippyUsernameFunction();
-      if(lowerCaseName === 'mail') clippySendemailfunction();
-        if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
-        if(lowerCaseName === 'nft') {
-          handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === 'note') {
-          handleDoubleClickiframe('Note', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === 'aiagent') {
-          handleDoubleClickiframe('AiAgent', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === '3dobject') {
-        handleDoubleClickiframe('3dObject', setOpenProjectExpand, setProjectUrl)
-        handleShow('Internet');
-        }
-        if(lowerCaseName === 'fortune') {
-        handleDoubleClickiframe('Fortune', setOpenProjectExpand, setProjectUrl)
-        handleShow('Internet');
-      }
-    } else {
-      // Set other items to not focused
-      if(item.type === 'userCreatedFolder') {
-        item.setter({ focusItem: false });
-      } else {
-        item.setter(prev => ({ ...prev, focusItem: false }));
-      }
-    }
-  });
-
-  PatchExpand ? null : setTileScreen(false);
-  
-  if(desktopStateHook.tap.includes(name)) return;
-  setStartActive(false);
-
-  const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin'];
-  if (notToOpenList.includes(name)) return;
-
-  desktopStateHook.setTap(prevTap => [...prevTap, name]);
-  setDesktopIcon(prevIcons => prevIcons.map(icon => ({...icon, focus: false})));
-}
-
-function handleShowMobile(name) {
-
-  setRightClickDefault(false);
-
-  if (name.startsWith('Poema')) {
-    if (!desktopStateHook.tap.includes(name)) {
-      desktopStateHook.setTap(prevTap => [...prevTap, name]);
-    }
-    windowsHook.windowManager.openWindow({
-      id: name,
-      title: name,
-      icon: file4, 
-      component: 'PoemContent',
-      props: { poemName: name }
-    });
-    return;
-  }
-
-  const now = Date.now()
-
-  if (now - lastTapTime < 300) {
-
-    if(name === '' || !name) return;
-  
-    const lowerCaseName = name.toLowerCase().split(' ').join('');
-  
-    const allSetItems = windowsHook.ObjectState() // call all usestate object
-  
-  const itemExists = allSetItems.some(item => item.name.toLowerCase().split(' ').join('') === lowerCaseName);
-
-  const pictureMatch = desktopStateHook.allPicture.find(picture => name.includes(picture.name));
-    
-    if (pictureMatch) {
-      handleDoubleClickPhotoOpen(name, setCurrentPhoto);
-      handleShow('Photo');
-      return;
-    }
-  
-    if (!itemExists) {
-      setRegErrorPopUp(true);
-      setRegErrorPopUpVal(name);
-      return;
-  }
-  
-    allSetItems.forEach((item) => {
-  
-      const itemName = item.name.toLowerCase().trim();
-  
-      if(itemName === lowerCaseName) {
-        setTimeout(() => {
-        if(item.type === 'userCreatedFolder') {
-          // Handle user-created folders
-          item.setter({
-            show: true, 
-            focusItem: true, 
-            hide: false, 
-            zIndex: maxZindexRef.current + 1
-          });
-        } else {
-          // Handle static folders
-          item.setter(prev => ({
-            ...prev, 
-            show: true, 
-            focusItem: true, 
-            hide: false, 
-            zIndex: maxZindexRef.current + 1
-          }));
-        }
-        maxZindexRef.current += 1;
-      }, 100);
-        if(lowerCaseName === 'mail') clippySendemailfunction();
-        if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
-        if(lowerCaseName === 'nft') {
-          handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === 'note') {
-          handleDoubleClickiframe('Note', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === 'aiagent') {
-          handleDoubleClickiframe('AiAgent', setOpenProjectExpand, setProjectUrl)
-          handleShow('Internet');
-        }
-        if(lowerCaseName === '3dobject') {
-        handleDoubleClickiframe('3dObject', setOpenProjectExpand, setProjectUrl)
-        handleShow('Internet');
-        }
-        if(lowerCaseName === 'fortune') {
-        handleDoubleClickiframe('Fortune', setOpenProjectExpand, setProjectUrl)
-        handleShow('Internet');
-      }
-      }
-      if(item.type === 'userCreatedFolder') {
-        item.setter({ focusItem: false });
-      } else {
-        item.setter(prev => ({ ...prev, focusItem: false }));
-      }
-    });
-    PatchExpand ? null : setTileScreen(false)
-
-    if(desktopStateHook.tap.includes(name)) return;
-    setStartActive(false)
-  
-    const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin'];
-    if (notToOpenList.includes(name)) return;
-  
-    desktopStateHook.setTap(prevTap => [...prevTap, name]);
-    setDesktopIcon(prevIcons => prevIcons.map(icon => ({...icon, focus: false})));
-  
-  }
-  setLastTapTime(now)
-}
 
 
   function handleClippyFunction(setterFunction, clearFunction, allSetters) {

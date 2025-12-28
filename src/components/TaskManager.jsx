@@ -142,22 +142,20 @@ function TaskManager() {
             }
           >
               {activeState.map((item, index) => (
-                <>
-                  <p 
-                    style={itemSelected === index ? 
-                      { background: '#040482', color: 'white' } 
-                      : {}
-                    }
-                    key={index}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setItemSelected(index)
-                      setSelectedItemToClose(item.name);
-                    }}
-                  >
-                    {item.name}
-                  </p>
-                </>
+                <p 
+                  key={item.name || index}
+                  style={itemSelected === index ? 
+                    { background: '#040482', color: 'white' } 
+                    : {}
+                  }
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setItemSelected(index)
+                    setSelectedItemToClose(item.name);
+                  }}
+                >
+                  {item.name}
+                </p>
               ))}
   
           </div>

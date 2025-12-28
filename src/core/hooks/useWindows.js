@@ -6,7 +6,15 @@ import { windowHelpers } from "../window-manager/windowHelpers";
  * Hook for window management
  * Handles window state and operations
  */
-export const useWindows = (windowStates, UserCreatedFolder, maxZindexRef) => {
+export const useWindows = (
+  windowStates,
+  UserCreatedFolder,
+  maxZindexRef,
+  tap,
+  setTap,
+  desktopIcon,
+  setDesktopIcon
+) => {
   const windowManager = useWindowManager();
 
   // Create ObjectState function
@@ -32,7 +40,7 @@ export const useWindows = (windowStates, UserCreatedFolder, maxZindexRef) => {
     return windowHelpers.inlineStyle(name, ObjectState);
   };
 
-  const iconFocusIcon = (name, desktopIcon, setDesktopIcon) => {
+  const iconFocusIcon = (name) => {
     return windowHelpers.iconFocusIcon(
       name,
       desktopIcon,
@@ -41,7 +49,7 @@ export const useWindows = (windowStates, UserCreatedFolder, maxZindexRef) => {
     );
   };
 
-  const deleteTap = (name, tap, setTap) => {
+  const deleteTap = (name) => {
     return windowHelpers.deleteTap(
       name,
       tap,

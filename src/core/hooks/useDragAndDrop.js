@@ -21,7 +21,9 @@ export const useDragAndDrop = ({
   UserCreatedFolderRef,
   DesktopRef,
   setKey,
-  setBinRestoreArr
+  setBinRestoreArr,
+  sortDesktopIcons,
+  setSortedIcon
 }) => {
   
   /**
@@ -159,10 +161,10 @@ export const useDragAndDrop = ({
   /**
    * Handle drag stop - save icon position
    */
-  const handleDragStop = useCallback((data, iconName, ref, sortDesktopIcons, setSortedIcon, setKey) => {
+  const handleDragStop = useCallback((data, iconName, ref) => {
     const iconElement = ref;
 
-    if (iconElement) {
+    if (iconElement && sortDesktopIcons && setSortedIcon) {
       const { x, y } = iconElement.getBoundingClientRect();
       setDesktopIcon(prevIcons => {
         const updatedIcons = prevIcons.map(icon =>
@@ -174,10 +176,11 @@ export const useDragAndDrop = ({
         const sorted = sortDesktopIcons(updatedIcons);
         localStorage.setItem('icons', JSON.stringify(sorted));
         setSortedIcon(sorted);
+        setKey(prev => prev + 1);
         return updatedIcons;
       });
     }
-  }, [setDesktopIcon]);
+  }, [setDesktopIcon, sortDesktopIcons, setSortedIcon, setKey]);
 
   /**
    * Handle drop - move icon to folder

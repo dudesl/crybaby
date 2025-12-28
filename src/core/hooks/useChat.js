@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { chatService } from "../../services/websocket/chatService";
 import { Filter } from "bad-words";
 import badword from "../../badword";
@@ -24,32 +24,6 @@ export const useChat = () => {
   const [notiOn, setNotiOn] = useState(false);
   const [clearNotiTimeOut, setClearNotiTimeOut] = useState(null);
   const endOfMessagesRef = useRef(null);
-
-  // Initialize chat service callbacks
-  useEffect(() => {
-    chatService.init({
-      onMessageReceived: (data) => {
-        setChatData((prevData) => [...prevData, data]);
-        setLoadedMessages((prev) => [...prev, data]);
-        setAllowNoti(true);
-      },
-      onOnlineUsersUpdated: (count) => {
-        setOnlineUser(count);
-      },
-      onKeyChatSessionUpdated: (key) => {
-        setKeyChatSession(key);
-      },
-      onRingMsn: (ring) => {
-        setRingMsn(ring);
-      },
-      onConnectionStatusChange: (connected) => {
-        setWebsocketConnection(connected);
-      },
-      onLoadingStatusChange: (loading) => {
-        // Handle loading state if needed
-      },
-    });
-  }, []);
 
   const connectWebSocket = async () => {
     await chatService.connect({

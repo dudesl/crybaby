@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { fileSystemService } from '../../services/fileSystem/fileSystemService';
+import React, { useState, useRef, useEffect } from "react";
+import { fileSystemService } from "../../services/fileSystem/fileSystemService";
 
 /**
  * Hook for managing desktop state
@@ -25,10 +25,11 @@ export const useDesktopState = () => {
   }, [UserCreatedFolder]);
 
   // Desktop interaction state
-  const [itemIsBeingDeleted, setItemIsBeingDeleted] = useState('');
+  const [itemIsBeingDeleted, setItemIsBeingDeleted] = useState("");
   const [itemBeingSelected, setItemBeingSelected] = useState(null);
-  const [currentRightClickFolder, setCurrentRightClickFolder] = useState('Desktop');
-  const [inFolder, setInFolder] = useState('');
+  const [currentRightClickFolder, setCurrentRightClickFolder] =
+    useState("Desktop");
+  const [inFolder, setInFolder] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [key, setKey] = useState(0);
   const [sortedIcon, setSortedIcon] = useState([]);
@@ -49,9 +50,12 @@ export const useDesktopState = () => {
   const refBeingClicked = useRef(null);
 
   // Folder navigation
-  const [undo, setUndo] = useState(['MyComputer']);
-  const [selectedFolder, setSelectedFolder] = useState({ label: 'MyComputer', img: null });
-  const [currentFolder, setCurrentFolder] = useState('MyComputer');
+  const [undo, setUndo] = useState(["MyComputer"]);
+  const [selectedFolder, setSelectedFolder] = useState({
+    label: "MyComputer",
+    img: null,
+  });
+  const [currentFolder, setCurrentFolder] = useState("MyComputer");
 
   // Right click state
   const [rightClickBin, setRightClickBin] = useState(false);
@@ -67,7 +71,7 @@ export const useDesktopState = () => {
 
   // Photo viewing
   const [currentPhoto, setCurrentPhoto] = useState({});
-  const allPicture = desktopIcon.filter(picture => picture.type === '.jpeg');
+  const allPicture = desktopIcon.filter((picture) => picture.type === ".jpeg");
 
   // Icon sorting
   function sortDesktopIcons(iconArr) {
@@ -86,7 +90,7 @@ export const useDesktopState = () => {
       return a.y - b.y;
     });
 
-    const firstArr = sortedIcons.filter(item => !lesserXItems.includes(item));
+    const firstArr = sortedIcons.filter((item) => !lesserXItems.includes(item));
     return [...firstArr, ...lesserXItems];
   }
 
@@ -157,7 +161,6 @@ export const useDesktopState = () => {
     refBeingClicked,
 
     // Functions
-    sortDesktopIcons
+    sortDesktopIcons,
   };
 };
-

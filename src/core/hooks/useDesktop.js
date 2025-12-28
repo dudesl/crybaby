@@ -8,7 +8,22 @@ import { useWindowManager } from "../window-manager/useWindowManager";
  * Hook for desktop management
  * Combines desktop state, actions, and drag & drop
  */
-export const useDesktop = (windowStates, allPicture) => {
+export const useDesktop = (
+  windowStates,
+  allPicture,
+  {
+    setTileScreen,
+    maxZindexRef,
+    PatchExpand,
+    setRegErrorPopUp,
+    setRegErrorPopUpVal,
+    setOpenProjectExpand,
+    setProjectUrl,
+    setBinRestoreArr,
+    setStartActive,
+    file4,
+  } = {}
+) => {
   const desktopState = useDesktopState();
   const windowManager = useWindowManager();
 
@@ -25,20 +40,20 @@ export const useDesktop = (windowStates, allPicture) => {
     tap: desktopState.tap,
     setTap: desktopState.setTap,
     windowManager,
-    file4: null, // Will be passed from App
+    file4,
     desktopIcon: desktopState.desktopIcon,
     setDesktopIcon: desktopState.setDesktopIcon,
     allPicture,
     setCurrentPhoto: desktopState.setCurrentPhoto,
-    setRegErrorPopUp: null, // Will be passed from App
-    setRegErrorPopUpVal: null, // Will be passed from App
-    maxZindexRef: null, // Will be passed from App
+    setRegErrorPopUp,
+    setRegErrorPopUpVal,
+    maxZindexRef,
     ObjectState,
-    setOpenProjectExpand: null, // Will be passed from App
-    setProjectUrl: null, // Will be passed from App
-    setStartActive: desktopState.setStartActive,
-    setTileScreen: null, // Will be passed from App
-    PatchExpand: null, // Will be passed from App
+    setOpenProjectExpand,
+    setProjectUrl,
+    setStartActive,
+    setTileScreen,
+    PatchExpand,
   });
 
   const dragAndDrop = useDragAndDrop({
@@ -57,7 +72,9 @@ export const useDesktop = (windowStates, allPicture) => {
     UserCreatedFolderRef: desktopState.UserCreatedFolderRef,
     DesktopRef: desktopState.DesktopRef,
     setKey: desktopState.setKey,
-    setBinRestoreArr: null, // Will be passed from App
+    setBinRestoreArr,
+    sortDesktopIcons: desktopState.sortDesktopIcons,
+    setSortedIcon: desktopState.setSortedIcon,
   });
 
   return {
