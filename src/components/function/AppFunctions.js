@@ -189,16 +189,6 @@ export function imageMapping (name, type) {
 
     case "NotePad":
     case "notepad":
-    case "Poema 0":
-    case "Poema 1":
-    case "Poema 2":
-    case "Poema 3":
-    case "Poema 4":
-    case "Poema 5":
-    case "Poema 6":
-    case "Poema 7":
-    case "Poema 8":
-    case "Poema 9":
       return notepad
 
     case "Store":

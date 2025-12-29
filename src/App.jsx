@@ -33,7 +33,6 @@ import SpinningCat from './components/SpinningCat';
 import Patch from './components/Patch';
 import WindowsDragLogin from './components/WindowsDragLogin';
 import TaskManager from './components/TaskManager';
-import PoemViewer from './components/PoemViewer';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
   handleDoubleClickiframe, handleDoubleTapiframeMobile,
@@ -266,27 +265,6 @@ function App() {
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
   
   const [btcShow, setBtcShow] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-
-  const [Poema0Expand, setPoema0Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema1Expand, setPoema1Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema2Expand, setPoema2Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema3Expand, setPoema3Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema4Expand, setPoema4Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema5Expand, setPoema5Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema6Expand, setPoema6Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema7Expand, setPoema7Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema8Expand, setPoema8Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema9Expand, setPoema9Expand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
   const [UserCreatedFolder, setUserCreatedFolder] = useState(() => {
@@ -1065,16 +1043,6 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     reMountRun, setReMountRun,
     ErrorPopup, setErrorPopup,
     remountRunPosition,
-    Poema0Expand, setPoema0Expand,
-    Poema1Expand, setPoema1Expand,
-    Poema2Expand, setPoema2Expand,
-    Poema3Expand, setPoema3Expand,
-    Poema4Expand, setPoema4Expand,
-    Poema5Expand, setPoema5Expand,
-    Poema6Expand, setPoema6Expand,
-    Poema7Expand, setPoema7Expand,
-    Poema8Expand, setPoema8Expand,
-    Poema9Expand, setPoema9Expand,
   }
 
 
@@ -1224,16 +1192,6 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <BgSetting/>
         <Run/>
         <BTC/>
-        {Poema0Expand.show && <PoemViewer poemName="Poema 0" />}
-        {Poema1Expand.show && <PoemViewer poemName="Poema 1" />}
-        {Poema2Expand.show && <PoemViewer poemName="Poema 2" />}
-        {Poema3Expand.show && <PoemViewer poemName="Poema 3" />}
-        {Poema4Expand.show && <PoemViewer poemName="Poema 4" />}
-        {Poema5Expand.show && <PoemViewer poemName="Poema 5" />}
-        {Poema6Expand.show && <PoemViewer poemName="Poema 6" />}
-        {Poema7Expand.show && <PoemViewer poemName="Poema 7" />}
-        {Poema8Expand.show && <PoemViewer poemName="Poema 8" />}
-        {Poema9Expand.show && <PoemViewer poemName="Poema 9" />}
         <Dragdrop/>
         <Footer/>
       </UserContext.Provider>
@@ -1551,16 +1509,6 @@ function ObjectState() {
     { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
     { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
-    { name: 'Poema 0',         setter: setPoema0Expand,     usestate: Poema0Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 1',         setter: setPoema1Expand,     usestate: Poema1Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 2',         setter: setPoema2Expand,     usestate: Poema2Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 3',         setter: setPoema3Expand,     usestate: Poema3Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 4',         setter: setPoema4Expand,     usestate: Poema4Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 5',         setter: setPoema5Expand,     usestate: Poema5Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 6',         setter: setPoema6Expand,     usestate: Poema6Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 7',         setter: setPoema7Expand,     usestate: Poema7Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 8',         setter: setPoema8Expand,     usestate: Poema8Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 9',         setter: setPoema9Expand,     usestate: Poema9Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
     
     // Add user folders dynamically with individual state management
     ...UserCreatedFolder.map(folder => ({
