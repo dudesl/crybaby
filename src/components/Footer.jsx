@@ -81,36 +81,36 @@ export default function Footer() {
 
      
      const footerItems = [
-        {
-            className: "project",
-            imgSrc: project,
-            imgAlt: "project",
-            spanText: "Project",
-            arrow: true,
-            onClick: () => {
-                setProjectStartBar(!projectStartBar)
-                setResumejectStartBar(false)
-            },
-            onmouseenter: () => {
-                setProjectStartBar(true)
-                setResumejectStartBar(false)
-            },
-        },
-        {
-            className: "resume",
-            imgSrc: resume,
-            imgAlt: "resume",
-            spanText: "Resume",
-            arrow: true,
-            onClick: () => {
-                setResumejectStartBar(!resumeStartBar)
-                setProjectStartBar(false)
-            },
-            onmouseenter: () => {
-                setResumejectStartBar(true);
-                setProjectStartBar(false);
-            },
-        },
+        // {
+        //     className: "project",
+        //     imgSrc: project,
+        //     imgAlt: "project",
+        //     spanText: "Project",
+        //     arrow: true,
+        //     onClick: () => {
+        //         setProjectStartBar(!projectStartBar)
+        //         setResumejectStartBar(false)
+        //     },
+        //     onmouseenter: () => {
+        //         setProjectStartBar(true)
+        //         setResumejectStartBar(false)
+        //     },
+        // },
+        // {
+        //     className: "resume",
+        //     imgSrc: resume,
+        //     imgAlt: "resume",
+        //     spanText: "Resume",
+        //     arrow: true,
+        //     onClick: () => {
+        //         setResumejectStartBar(!resumeStartBar)
+        //         setProjectStartBar(false)
+        //     },
+        //     onmouseenter: () => {
+        //         setResumejectStartBar(true);
+        //         setProjectStartBar(false);
+        //     },
+        // },
         {
             className: "sidebar_popup",
             imgSrc: sidebar,
@@ -135,21 +135,21 @@ export default function Footer() {
                 setProjectStartBar(false);
             },
         },
-        {
-            className: "linked",
-            imgSrc: tile,
-            imgAlt: "Tile",
-            style: { borderRadius: '5px' },
-            spanText: "Tile Screen",
-            onClick: () => {
-                setTileScreen(true),
-                setStartActive(false)
-            },
-            onmouseenter: () => {
-                setResumejectStartBar(false);
-                setProjectStartBar(false);
-            },
-        },
+        // {
+        //     className: "linked",
+        //     imgSrc: tile,
+        //     imgAlt: "Tile",
+        //     style: { borderRadius: '5px' },
+        //     spanText: "Tile Screen",
+        //     onClick: () => {
+        //         setTileScreen(true),
+        //         setStartActive(false)
+        //     },
+        //     onmouseenter: () => {
+        //         setResumejectStartBar(false);
+        //         setProjectStartBar(false);
+        //     },
+        // },
         {
             className: "shutdownicon",
             imgSrc: settings,
@@ -496,12 +496,12 @@ export default function Footer() {
                     ref={timeBarRef}
                 >
                     <div className="icon_time_container">
-                        <img src={news} alt="news"
+                        {/* <img src={news} alt="news"
                                 onClick={(e) => {
                                     e.stopPropagation()
                                     setNewsPopup(!newsPopup)
                                 }}
-                        />
+                        /> */}
                         {isBitcoinInstalled && (
                             <img src={btc_icon} alt="btc_icon"
     

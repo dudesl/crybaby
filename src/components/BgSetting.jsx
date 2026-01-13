@@ -39,11 +39,11 @@ function BgSetting() {
   
   const [ localBg, setLocalBg ] = useState(() => {
     const prevBg = localStorage.getItem('background')
-    return prevBg? prevBg : null
+    return prevBg ? prevBg : bg12
   })
   const [ localEffect, setLocalEffect ] = useState(() => {
     const prevEffect = localStorage.getItem('effect')
-    return prevEffect? prevEffect : null
+    return prevEffect? prevEffect : eff3
   })
 
   const [ themeColor, setThemeColor ] = useState(null)
@@ -51,8 +51,8 @@ function BgSetting() {
     const prevTheme = localStorage.getItem('theme')
     return prevTheme? prevTheme : null
   })
-  const [ selectedBg2, setSelectedBg2 ] = useState(null)
-  const [ selectedBg2Effect, setSelectedBg2Effect ] = useState(null)
+  const [ selectedBg2, setSelectedBg2 ] = useState(bg12)
+  const [ selectedBg2Effect, setSelectedBg2Effect ] = useState(eff3)
 
   const { 
     setTileBG,
