@@ -454,81 +454,9 @@ useEffect(() => {
 
 
     const connectWebSocket = async () => {
-      
-      try {
-
-        // Wake up the Render backend
-        await fetch('https://notebackend-wrqt.onrender.com/ping');
-
-        // Close existing socket if still open or connecting
-        if (socket.current && socket.current.readyState !== WebSocket.CLOSED) {
-          // Remove old listeners
-          socket.current.onopen = null;
-          socket.current.onclose = null;
-          socket.current.onerror = null;
-          socket.current.onmessage = null;
-
-          // Close and wait for complete shutdown
-          socket.current.close();
-
-          await new Promise(resolve => {
-            socket.current.onclose = () => {
-              setWebsocketConnection(false);
-              resolve();
-            };
-          });
-        }
-
-        // Create new WebSocket instance
-        socket.current = new WebSocket('wss://notebackend-wrqt.onrender.com');
-
-        socket.current.onopen = () => {
-          console.log('WebSocket connected');
-          getChat()
-          setWebsocketConnection(true);
-          setLoading(false);
-        };
-
-        socket.current.onmessage = (event) => {
-          const data = JSON.parse(event.data);
-
-          if (data.count !== undefined) {
-            setOnlineUser(data.count);
-          }
-
-          if (data.key) {
-            setKeyChatSession(data.key);
-          } 
-          if (data.ring) {
-            setRingMsn(true)
-          }
-          else if (data.name && data.chat) {
-            setChatData(prevData => [...prevData, data]);
-            setLoadedMessages(prev => [...prev, data]);
-            setAllowNoti(true);
-
-            setTimeout(() => {
-              endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-            }, 100);
-          }
-        };
-
-        socket.current.onerror = (error) => {
-          console.error('WebSocket error:', error);
-          setLoading(false);
-          setWebsocketConnection(false);
-        };
-
-        socket.current.onclose = () => {
-          console.log('🔌 WebSocket closed');
-          setWebsocketConnection(false);
-        };
-
-      } catch (err) {
-        console.error('WebSocket connection error:', err);
-        setLoading(false);
-        setWebsocketConnection(false);
-      }
+      console.log('WebSocket connection is disabled per user request.');
+      setWebsocketConnection(false);
+      setLoading(false);
     };
 
     useEffect(() => {
@@ -1398,64 +1326,14 @@ function handleDrop(e, name, target, oldFolderID) {
 
 
     function ringMsnOff() {
-
-      if(socket.current) {
-        socket.current.send(JSON.stringify({ ring: true }));
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
+      console.log('Ring disabled.');
     }
 
   
     async function createChat() { // create chat
-      const filter = new Filter();
-  
-      setTimeout(() => {
-          setSendDisable(false);
-      }, 20000);
-  
-      setSendDisable(true);
-
-  
-      if (chatValue.trim().length === 0) {
-          setSendDisable(false);
-          return;
-      }
-  
-      const offendedWords = badword(); // imported another file
-      offendedWords.forEach(word => filter.addWords(word));
-  
-      const newChatVal = filter.clean(chatValue);
-      const payload = {
-          chat: newChatVal,
-          key: KeyChatSession,
-          mouse: detectMouse,
-          touch: isTouchDevice,
-          chatBotActive: chatBotActive,
-      };
-
-      if (userNameValue.trim().length < 1) {
-        payload.name = 'Anonymous'
-      }
-  
-      if (userNameValue.trim().length > 0) {
-          const cleanedName = filter.clean(userNameValue);
-          payload.name = cleanedName;
-      }
-  
-      // Send the payload via WebSocket
-      if (socket.current) { // Check if socket is initialized
-          socket.current.send(JSON.stringify(payload));
-          console.log(payload)
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
-  
-      // Clear the chat input field and reset sendDisable
+      console.log('Chat creation disabled.');
       setChatValue('');
-      setSendDisable(false);
-      console.log('Chat message sent:', payload);
-  }
+    }
 
 
 // Function to fetch chat data
