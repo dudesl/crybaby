@@ -41,6 +41,8 @@ import { StyleHide, imageMapping,
  } from './components/function/AppFunctions';
 
 
+import { msnMessages } from './mockData/msnMessages';
+
 function App() {
   const [itemIsBeingDeleted, setItemIsBeingDeleted] = useState('')
   const [itemBeingSelected, setItemBeingSelected] = useState(null)
@@ -454,9 +456,24 @@ useEffect(() => {
 
 
     const connectWebSocket = async () => {
-      console.log('WebSocket connection is disabled per user request.');
-      setWebsocketConnection(false);
+      console.log('Starting mock conversation...');
+      setWebsocketConnection(true); // Fake connection to show UI
       setLoading(false);
+      
+      let accumulatedDelay = 0;
+
+      msnMessages.forEach((msg) => {
+        accumulatedDelay += (msg.delay || 1000);
+        setTimeout(() => {
+          setChatData(prev => [...prev, msg]);
+          setLoadedMessages(prev => [...prev, msg]);
+          setAllowNoti(true);
+          
+          setTimeout(() => {
+            endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        }, accumulatedDelay);
+      });
     };
 
     useEffect(() => {
