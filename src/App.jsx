@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, } from 'react'
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import UserContext from './Context'
 import { Filter } from 'bad-words';
 import badword from './badword'
@@ -21,7 +21,7 @@ import OpenProject from './components/OpenProject';
 import WindowsShutdown from './components/WindowsShutdown';
 import BgSetting from './components/BgSetting';
 import Run from './components/Run';
-import Notification from './components/Notification';
+const Notification = lazy(() => import('./components/Notification'));
 import BTC from './components/BTC';
 import EmptyFolder from './components/EmptyFolder';
 import ErrorBtn from './components/ErrorBtn';
@@ -1177,7 +1177,9 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <SpinningCat/>
         <NewsApp/>
         <RightClickWindows/>
-        <Notification/>
+        <Suspense fallback={null}>
+          <Notification/>
+        </Suspense>
         <Shutdown/>
         <MyComputer/>
         <MyBioFolder/>
