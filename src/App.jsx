@@ -456,31 +456,40 @@ useEffect(() => {
 
 
     const connectWebSocket = async () => {
-      console.log('Starting mock conversation...');
-      setWebsocketConnection(true); // Fake connection to show UI
-      setLoading(false);
-      
-      let accumulatedDelay = 0;
-
-      msnMessages.forEach((msg) => {
-        accumulatedDelay += (msg.delay || 1000);
-        setTimeout(() => {
-          setChatData(prev => [...prev, msg]);
-          setLoadedMessages(prev => [...prev, msg]);
-          setAllowNoti(true);
-          
-          setTimeout(() => {
-            endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-          }, 100);
-        }, accumulatedDelay);
-      });
+      // Mock logic moved to useEffect watching MSNExpand.show
     };
 
     useEffect(() => {
+      if (MSNExpand.show && !websocketConnection) {
+        console.log('Starting mock conversation...');
+        setWebsocketConnection(true); // Fake connection to show UI
+        
+        let accumulatedDelay = 0;
+
+        msnMessages.forEach((msg) => {
+          accumulatedDelay += (msg.delay || 1000);
+          setTimeout(() => {
+            setChatData(prev => [...prev, msg]);
+            setLoadedMessages(prev => [...prev, msg]);
+            setAllowNoti(true);
+            
+            setTimeout(() => {
+              endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
+            }, 100);
+          }, accumulatedDelay);
+        });
+      }
+    }, [MSNExpand.show]);
+
+    useEffect(() => {
       setLoading(true);
-      connectWebSocket();
+      // Simulate initial loading since we are not connecting to WebSocket immediately
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 1500);
 
       return () => {
+        clearTimeout(timer);
         if (socket.current) {
           socket.current.onopen = null;
           socket.current.onclose = null;
