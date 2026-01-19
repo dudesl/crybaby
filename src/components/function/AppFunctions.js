@@ -188,6 +188,7 @@ export function imageMapping (name, type) {
       return Project;
 
     case "NotePad":
+    case "Notepad":
     case "notepad":
       return notepad
 

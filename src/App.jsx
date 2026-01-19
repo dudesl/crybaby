@@ -33,6 +33,7 @@ import SpinningCat from './components/SpinningCat';
 import Patch from './components/Patch';
 import WindowsDragLogin from './components/WindowsDragLogin';
 import TaskManager from './components/TaskManager';
+import Notepad from './apps/notepad/Notepad';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
   handleDoubleClickiframe, handleDoubleTapiframeMobile,
@@ -261,6 +262,9 @@ function App() {
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
   
   const [TaskManagerExpand, setTaskManagerExpand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [NotepadExpand, setNotepadExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
   const [StoreExpand, setStoreExpand] = useState(
@@ -997,6 +1001,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     reMountRun, setReMountRun,
     ErrorPopup, setErrorPopup,
     remountRunPosition,
+    NotepadExpand, setNotepadExpand,
   }
 
 
@@ -1127,6 +1132,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         />
         <Store/>
         <TaskManager/>
+        <Notepad/>
         <Patch/>
         <SpinningCat/>
         <NewsApp/>
@@ -1413,6 +1419,7 @@ function ObjectState() {
     { name: 'Paint',       setter: setPaintExpand,      usestate: PaintExpand,      color: 'rgba(193, 178, 46, 0.85)', size: 'small' },
     { name: 'Utility',     setter: setUtilityExpand,    usestate: UtilityExpand,    color: 'rgba(116, 85, 54, 0.85)', size: 'small' },
     { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
+    { name: 'Notepad',     setter: setNotepadExpand,    usestate: NotepadExpand,    color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     // { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     

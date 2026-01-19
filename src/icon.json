@@ -395,5 +395,16 @@
         "type": ".exe",
         "x": 39,
         "y": 39
+    },
+    {
+        "name": "Notepad",
+        "pic": "notepad",
+        "folderId": "Desktop",
+        "size": 150,
+        "type": ".exe",
+        "x": 40,
+        "y": 40,
+        "category": "Utilities",
+        "description": "Simple text editor for basic text files."
     }
 ]
