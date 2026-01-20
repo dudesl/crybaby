@@ -5,12 +5,15 @@ import Draggable from 'react-draggable'
 import { motion } from 'framer-motion';
 import Mail from '../assets/mail.png'
 import '../css/MailFolder.css'
+import typingSound from '../assets/sonido tecleando.mp3'
 
 
 function MailFolder() {
 
   const focusName = useRef();
   const focusEmail = useRef();
+  const audioRef = useRef(null);
+  const textAreaRef = useRef(null);
 
   const { 
     themeDragBar,
@@ -58,18 +61,58 @@ olvidados en el fondo de una pileta`;
         // Random typing speed between 30ms and 100ms
         const typingSpeed = Math.random() * (100 - 30) + 30;
         
+        // Play sound if not already playing and if we are still typing
+        if (audioRef.current) {
+            if (audioRef.current.paused) {
+                if (audioRef.current.currentTime < 10) {
+                    audioRef.current.currentTime = 10;
+                }
+                audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+            }
+        }
+
         timeoutId = setTimeout(() => {
           setTypedMessage(fullMessage.slice(0, typedMessage.length + 1));
         }, typingSpeed);
+      } else {
+        // Stop sound when typing is finished
+        if (audioRef.current) {
+            audioRef.current.pause();
+            audioRef.current.currentTime = 10;
+        }
       }
     } else {
         // Reset typing if closed? Or keep it? 
         // If we want it to restart every time it opens:
         setTypedMessage("");
+        if (audioRef.current) {
+            audioRef.current.pause();
+            audioRef.current.currentTime = 10;
+        }
     }
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+        clearTimeout(timeoutId);
+        // Clean up audio on unmount or effect change if needed, 
+        // but we want continuous play during typing, so maybe just pause if component unmounts
+    };
   }, [typedMessage, MailExpand.show, MailExpand.minimize]);
+
+  // Pause audio when component unmounts
+  useEffect(() => {
+      return () => {
+          if (audioRef.current) {
+              audioRef.current.pause();
+          }
+      }
+  }, []);
+
+  // Scroll to bottom when typedMessage changes
+  useEffect(() => {
+    if (textAreaRef.current) {
+      textAreaRef.current.scrollTop = textAreaRef.current.scrollHeight;
+    }
+  }, [typedMessage]);
 
 
 // ---------------------- EMAIL JS ---------------------------------------
@@ -126,8 +169,16 @@ const form = useRef();
     setLastTapTime(now);
 }
 
+  const handleAudioEnded = () => {
+    if (audioRef.current) {
+        audioRef.current.currentTime = 10;
+        audioRef.current.play().catch(e => console.log("Audio loop failed:", e));
+    }
+  };
+
   return (
     <>
+      <audio ref={audioRef} src={typingSound} onEnded={handleAudioEnded} />
       <Draggable
         axis="both" 
         handle={'.folder_dragbar-mail'}
@@ -241,6 +292,7 @@ const form = useRef();
                 </div>
               </div>
               <textarea 
+                ref={textAreaRef}
                 name="message" 
                 required 
                 placeholder='Enter your message here...' 
