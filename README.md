@@ -15,7 +15,7 @@ CryBaby 0.0.1-alpha concibe el código como lenguaje y al desarrollo de software
 ### Marlene Ayala
 **(Buenos Aires, 1991)**
 
-![Marlene Ayala](src/assets/pxArt-mar.png)
+<img src="src/assets/pxArt-mar.png" width="500" alt="Marlene Ayala" />
 
 Es poeta, artista visual y editora. Reside en la provincia de San Luis. Actualmente dirige **Luz Futura Ediciones**, sello dedicado a la poesía contemporánea.
 
@@ -28,7 +28,7 @@ En 2017 participó en la primera residencia del FIPR y en 2023 fue convocada al 
 ### Santiago Barchetta
 **(Córdoba, 1987)**
 
-![Santiago Barchetta](src/assets/pxArt-santi.png)
+<img src="src/assets/pxArt-santi.png" width="500" alt="Santiago Barchetta" />
 
 Es poeta y programador. Reside en la provincia de San Luis. Trabaja en el campo del desarrollo de software desde hace más de veinte años y se ha vinculado al ámbito artístico a través de la gestión cultural y la comunicación. En 2023 organizó la Feria del Libro Literal en la ciudad de San Luis.
 
@@ -55,6 +55,16 @@ El entorno de CryBaby 0.0.1-alpha recrea la experiencia de un sistema operativo 
 *   **Aplicaciones**: Paint, Buscaminas, Reproductor de música (Winamp), Notepad, Calendario.
 *   **Clippy**: Asistente virtual que ofrece "inspiración".
 *   **Sistema de Archivos**: Navegación por carpetas, papelera de reciclaje y gestión de ventanas.
+
+### Presencia de Poemas
+
+Los poemas habitan el sistema a través de diversas interacciones:
+
+*   **Borrador de Email**: Textos poéticos que aparecen como correos en proceso de escritura.
+*   **MSN**: Versos que irrumpen en la ventana de chat.
+*   **Mensajes de Clippy**: El asistente ofrece fragmentos líricos.
+*   **RecycleBin**: Poemas descartados que residen en la papelera.
+*   **Escritorio**: Un poema que permanece visible en el entorno de trabajo.
 
 ### Detalles Técnicos
 Este proyecto está construido con React y no utiliza componentes de estilo prefabricados, emulando la estética Windows 95 desde cero con CSS.
