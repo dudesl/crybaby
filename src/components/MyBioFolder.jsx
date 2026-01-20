@@ -6,14 +6,16 @@ import About from '../assets/ipng.png'
 import bioPC from '../assets/bio_pc.png'
 import tech from '../assets/tech.png'
 import hobby from '../assets/hobby.png'
+import marlenePic from '../assets/pxArt-mar.png'
+import santiPic from '../assets/pxArt-santi.png'
 import '../css/MyBioFolder.css'
 
 
 function MyBioFolder() {
 
   const [generalTap, setGenerapTap] = useState(true)
-  const [technologyTap, setTechnologyTap] = useState(false)
-  const [hobbTap, setHobbTap] = useState(false)
+  const [marleneTap, setMarleneTap] = useState(false)
+  const [santiagoTap, setSantiagoTap] = useState(false)
 
   const { 
     themeDragBar,
@@ -26,14 +28,11 @@ function MyBioFolder() {
     deleteTap,
    } = useContext(UseContext);
 
-   const technologyText = ( // don't have to use DangerousHTML
+   const marleneText = ( // don't have to use DangerousHTML
     <>
-        I mainly use <span>JavaScript</span> and <span>React</span> 
-        to create user-friendly interfaces, often incorporating <span>Tailwind</span> CSS for styling. 
-        I've also developed full-stack projects with <span>Node.js</span>, 
-        <span>Express</span>, <span>MongoDB</span> and 
-        <span>MySQL</span> by bringing together the front end and back end 
-        for seamless applications.
+        <strong>Marlene Ayala</strong>
+        <br />
+        <span>Descripción pendiente...</span>
     </>
   );
 
@@ -64,14 +63,11 @@ function MyBioFolder() {
     </>
   );
 
-  const hobbyText = ( // don't have to use DangerousHTML
+  const santiagoText = ( // don't have to use DangerousHTML
     <>
-        In my free time, I love gaming with friends. 
-        When I'm not at my computer, I make an effort 
-        to hit the gym, discover new restaurants, 
-        and go on adventures like hiking. 
-        I played basketball in high school and would love to 
-        get back into it!
+        <strong>Santiago Barchetta</strong>
+        <br />
+        <span>Descripción pendiente...</span>
     </>
   );
 
@@ -89,8 +85,8 @@ function MyBioFolder() {
 
   function handleBiotap(name) {
     setGenerapTap(name === 'general');
-    setTechnologyTap(name === 'technology');
-    setHobbTap(name === 'hobby');
+    setMarleneTap(name === 'marlene');
+    setSantiagoTap(name === 'santiago');
   }
 
   const activeBtnStyle = {
@@ -168,13 +164,13 @@ function MyBioFolder() {
               style={generalTap ? activeBtnStyle : {}}
           >General
           </p>
-          <p onClick={() => handleBiotap('technology')}
-              style={technologyTap ? activeBtnStyle : {}}
-          >Technology
+          <p onClick={() => handleBiotap('marlene')}
+              style={marleneTap ? activeBtnStyle : {}}
+          >Marlene Ayala
           </p>
-          <p onClick={() => handleBiotap('hobby')}
-                  style={hobbTap ? activeBtnStyle : {}}
-          >Hobby
+          <p onClick={() => handleBiotap('santiago')}
+                  style={santiagoTap ? activeBtnStyle : {}}
+          >Santiago Barchetta
           </p>
           </div>
           <div className="folder_content">
@@ -184,13 +180,13 @@ function MyBioFolder() {
             <img
               alt="bioPC"
               className={generalTap ? 'bio_img' : 'bio_img_other'}
-              src={generalTap? bioPC : (technologyTap ? tech : hobby)}
+              src={generalTap? bioPC : (marleneTap ? marlenePic : santiPic)}
             />
             <div
               className="biotext_container">
 
               <p className={generalTap? 'bio_text_1' : 'bio_text_1_other'}>
-                {generalTap? bioText : technologyTap? technologyText : hobbyText}
+                {generalTap? bioText : marleneTap? marleneText : santiagoText}
               </p>   
             </div>
               
