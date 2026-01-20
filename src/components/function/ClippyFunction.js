@@ -9,24 +9,26 @@ import clippyNo from '../../assets/clippyNo.gif';
 
 export const clippyPhrase = {
     inspiration: [
-        { phrase: "I’m Clippy, your personal assistant – I’m here to help!", animation: clippy1 },
-        { phrase: "Sometimes I just popup for no particular reason, like now.", animation: clippy7 },
-        { phrase: "You’re doing great! Keep up the good work.", animation: clippy3 },
-        { phrase: "Everyone makes mistakes – it’s how we learn and grow.", animation: clippy1 },
-        { phrase: "Believe in yourself – you’re capable of amazing things.", animation: clippy2 },
-        { phrase: "Hard work pays off – keep pushing towards your goals!", animation: clippy3 },
-        { phrase: "Success is not about being the best, but being your best self.", animation: clippy4 },
-        { phrase: "Stay positive – your attitude can change everything.", animation: clippy5 },
-        { phrase: "Even on the darkest days, there’s always a glimmer of hope.", animation: clippy6 },
-        { phrase: "Never give up – your persistence will pay off in the end.", animation: clippy7 },
-        { phrase: "The only limit is your imagination – let it soar!", animation: clippy2 },
-        { phrase: "Your words have power – use them wisely and with kindness.", animation: clippy7 },
-        { phrase: "Trust your instincts – they’re often wiser than you think.", animation: clippy4 },
-        { phrase: "Embrace the challenges, they’ll make you stronger in the end.", animation: clippy6 },
-        { phrase: "Sometimes, a simple ‘thank you’ can make a big difference.", animation: clippy5 },
-        { phrase: "Success is not about the destination, it’s about the journey.", animation: clippy1 }
+        { phrase: "Un cuerpo es una prisión hermosa donde no siempre queremos estar.", animation: clippy1 },
+        { phrase: "Estar solo se parece al caer accidentado de un cigarrillo recién prendido.", animation: clippy2 },
+        { phrase: "Acudir a tu asombro es como bajar a un pozo de fuego y recoger todas las monedas para comprar tu deseo.", animation: clippy3 },
+        { phrase: "La única luz que me ilumina es la de la ventana de tu chat.", animation: clippy4 },
+        { phrase: "Quererte se parece a jugar al gallito ciego sola en el campo.", animation: clippy5 },
+        { phrase: "Si escribo rosebud ¿hará colapsar el capitalismo?", animation: clippy6 },
+        { phrase: "Acaso tu boca casi helada sea lo más parecido a entregarse al enemigo.", animation: clippy7 },
+        { phrase: "Olvidarme de vos es mi proyecto a lo Fitzcarraldo.", animation: clippy1 },
+        { phrase: "No puedo soplar tu corazón y hacer música, tu corazón no es una ocarina.", animation: clippy2 },
+        { phrase: "El fin del mundo suena igual que el silencio de tu visto a las 23 y 45.", animation: clippy3 },
+        { phrase: "Mi cuerpo es un recipiente biodegradable.", animation: clippy4 },
+        { phrase: "7160 km exactos mide mi angustia.", animation: clippy5 },
+        { phrase: "Creí que mi amor por vos estaba muerto pero como Kim Jong-un: IT’S ALIVE!", animation: clippy6 },
+        { phrase: "Dejar su beauty blender en tu baño es una forma de colocar una bandera.", animation: clippy7 },
+        { phrase: "Tomar un cuerpo es una forma de rendirse.", animation: clippy1 },
+        { phrase: "¿Acaso es posible dormir con tanto adentro?", animation: clippy2 },
+        { phrase: "Todo lo que es silencio se parece a eso que casi casi iba a existir.", animation: clippy3 },
+        { phrase: "Los chicos que más me gustan viven dentro de una nube de humo.", animation: clippy5 }
     ],
-    interruption: [{ phrase: "Please, do not interrupt me!", animation: clippyNo }]
+    interruption: [{ phrase: "Turrito mío, no se preguntan cosas importantes en medio de una fiesta.", animation: clippyNo }]
 };
 
 export const clippySuggest = 
@@ -37,5 +39,4 @@ export const clippySuggest =
     'Click the icon button on the top to change your username.',
     'Server is currently down, will put it back up asap!',
     'Nobody is online, let call my BOT.'
-
 ]
