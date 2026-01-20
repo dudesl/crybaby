@@ -267,7 +267,14 @@ function App() {
   const [NotepadExpand, setNotepadExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
+  const [Poem1Expand, setPoem1Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [Poem2Expand, setPoem2Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
   const [notepadContent, setNotepadContent] = useState('');
+  const [notepadTitle, setNotepadTitle] = useState('Untitled - Notepad');
 
   const [StoreExpand, setStoreExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
@@ -1005,6 +1012,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     remountRunPosition,
     NotepadExpand, setNotepadExpand,
     notepadContent, setNotepadContent,
+    notepadTitle, setNotepadTitle,
   }
 
 
@@ -1136,6 +1144,79 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <Store/>
         <TaskManager/>
         <Notepad/>
+        <Notepad
+            id="Cosas que no sirven"
+            state={Poem1Expand}
+            setState={setPoem1Expand}
+            title="Cosas que no sirven - Notepad"
+            content={`siempre guardo cosas que no sirven
+cosas como
+cáscaras de maní
+y máscaras del live action del rey león
+cosas como celulares del 2010
+libros usados del mapa cultural de buenos aires
+una guía de rutas de valparaíso de 1995
+una media sin pareja
+una placa de video de una pentium
+cassettes con cintas cortadas
+también compro cosas como
+cartas perfumadas donde escribo 
+mil veces tu nombre
+con lapiceras de brillitos
+el dominio de una página para enviarte sms gratis
+una cuenta de msn que se llama
+núúbéésíítáá.ééstréélláádáá@hotmail.com
+una foto tuya sacada de tu fotolog
+donde salís en una pileta con todos tus amigos
+y tu perro que siempre huele muy mal
+tu cepillo de dientes que robé de la basura
+(ya sé que soy un asco)
+un ticket por un servicio de stalker 
+a tus redes sociales
+traté de comprarme una vida
+pero no pude
+`}
+        />
+        <Notepad
+            id="lo que ya no existe :C"
+            state={Poem2Expand}
+            setState={setPoem2Expand}
+            title="lo que ya no existe :C - Notepad"
+            content={`lo que ya no existe :C
+mi vestido de 15 
+un archivo con el historial del msn
+donde me dijiste hola por primera vez
+lo que ya no existe 
+lo que no es real en mi cuerpo lo es mucho menos en el tuyo
+lo que ya no existe tus mails románticos del 2009 
+esos que se parecen al deseo amargo de incendiar 
+una casa de muñecas con nuestros padres adentro 
+lo que ya no existe el chip de personal 
+que mamá rompió para que no me llamaras 
+las uñas que me comía en el recreo 
+(i’m not okay i promise) 
+lo que ya no existe un paint con parejitas emos mal dibujadas 
+(la única norma que rompimos en la escuela fue la de no pensarnos)
+lo que ya no existe 
+my immortal descargado del ares
+un motorola c139 AT bajo el agua. 
+un mp3 que reproduce tu canción favorita 
+una y otra vez 
+una y otra vez 
+la forma tan oscura de llamarte en delay 
+lo que ya no existe 
+que no atiendas/ mi peor pesadilla
+lo que ya no existe
+un metroflog con poemas para vos
+un gif de sakura cardcaptors brillando horriblemente 
+desde los pies de mi cama 
+un .rar con las canciones que me dedicaste 
+lo que ya no existe
+tus pasajes falsos a argentina 
+tus cuentas fakes 
+tu amor fake
+`}
+        />
         <Patch/>
         <SpinningCat/>
         <NewsApp/>
@@ -1423,6 +1504,8 @@ function ObjectState() {
     { name: 'Utility',     setter: setUtilityExpand,    usestate: UtilityExpand,    color: 'rgba(116, 85, 54, 0.85)', size: 'small' },
     { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
     { name: 'Notepad',     setter: setNotepadExpand,    usestate: NotepadExpand,    color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'Cosas que no sirven', setter: setPoem1Expand, usestate: Poem1Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'lo que ya no existe :C', setter: setPoem2Expand, usestate: Poem2Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     // { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     
@@ -1478,38 +1561,30 @@ function handleShow(name) {
 
   if(name === 'Notepad') {
       setNotepadContent('');
+      setNotepadTitle('Untitled - Notepad');
   }
 
   if(name === 'Cosas que no sirven') {
-      setNotepadContent(`siempre guardo cosas que no sirven
-cosas como
-cáscaras de maní
-y máscaras del live action del rey león
-cosas como celulares del 2010
-libros usados del mapa cultural de buenos aires
-una guía de rutas de valparaíso de 1995
-una media sin pareja
-una placa de video de una pentium
-cassettes con cintas cortadas
-también compro cosas como
-cartas perfumadas donde escribo 
-mil veces tu nombre
-con lapiceras de brillitos
-el dominio de una página para enviarte sms gratis
-una cuenta de msn que se llama
-núúbéésíítáá.ééstréélláádáá@hotmail.com
-una foto tuya sacada de tu fotolog
-donde salís en una pileta con todos tus amigos
-y tu perro que siempre huele muy mal
-tu cepillo de dientes que robé de la basura
-(ya sé que soy un asco)
-un ticket por un servicio de stalker 
-a tus redes sociales
-traté de comprarme una vida
-pero no pude
-`);
-      setNotepadExpand(prev => ({ ...prev, show: true }));
-      handleSetFocusItemTrue('Notepad');
+      setPoem1Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('Cosas que no sirven');
+      setTap(prevTap => {
+        if (!prevTap.includes('Cosas que no sirven')) {
+          return [...prevTap, 'Cosas que no sirven'];
+        }
+        return prevTap;
+      });
+      return;
+  }
+
+  if(name === 'lo que ya no existe :C') {
+      setPoem2Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('lo que ya no existe :C');
+      setTap(prevTap => {
+        if (!prevTap.includes('lo que ya no existe :C')) {
+          return [...prevTap, 'lo que ya no existe :C'];
+        }
+        return prevTap;
+      });
       return;
   }
 
@@ -1758,7 +1833,7 @@ function handleShowMobile(name) {
     const newZIndex = (maxZindexRef.current || 0) + 1;
 
     setState.forEach((item) => {
-      const itemName = item.name.toLowerCase();
+      const itemName = item.name.toLowerCase().split(' ').join('');
 
       if (itemName === LowerCaseName) {
         if (item.type === 'userCreatedFolder') {

@@ -4,7 +4,7 @@ import Draggable from 'react-draggable';
 import { motion } from 'framer-motion';
 import '../../css/NotePad.css';
 
-function Notepad() {
+function Notepad(props) {
     const {
         NotepadExpand, setNotepadExpand,
         themeDragBar,
@@ -16,7 +16,17 @@ function Notepad() {
         deleteTap,
         imageMapping,
         notepadContent,
+        notepadTitle,
     } = useContext(UseContext);
+
+    // Props to allow multiple instances (override context if provided)
+    const { 
+        state = NotepadExpand, 
+        setState = setNotepadExpand, 
+        content = notepadContent, 
+        title = notepadTitle,
+        id = 'Notepad'
+    } = props;
 
     const defaultText = `README.TXT
 
@@ -46,28 +56,28 @@ Feel free to type your own notes here.
     const [text, setText] = useState(defaultText);
 
     useEffect(() => {
-        if (NotepadExpand.show) {
-            if (notepadContent) {
-                setText(notepadContent);
+        if (state.show) {
+            if (content) {
+                setText(content);
             } else {
                 setText(defaultText);
             }
         }
-    }, [NotepadExpand.show, notepadContent]);
+    }, [state.show, content]);
 
     const nodeRef = useRef(null);
 
     function handleDragStop(event, data) {
         const positionX = data.x;
         const positionY = data.y;
-        setNotepadExpand(prev => ({
+        setState(prev => ({
             ...prev,
             x: positionX,
             y: positionY
         }));
     }
 
-    if (!NotepadExpand || !NotepadExpand.show) return null;
+    if (!state || !state.show) return null;
 
     return (
         <Draggable
@@ -76,51 +86,51 @@ Feel free to type your own notes here.
             handle=".folder_dragbar-notepad"
             grid={[1, 1]}
             scale={1}
-            disabled={NotepadExpand.expand}
+            disabled={state.expand}
             bounds={{ top: 0 }}
             defaultPosition={{
                 x: window.innerWidth <= 500 ? 20 : 150,
                 y: window.innerWidth <= 500 ? 50 : 100,
             }}
             onStop={handleDragStop}
-            onStart={() => handleSetFocusItemTrue('Notepad')}
+            onStart={() => handleSetFocusItemTrue(id)}
         >
             <div
                 ref={nodeRef}
                 className="folder_folder-resumefile" // Reusing container style from other apps
                 onClick={(e) => {
                     e.stopPropagation();
-                    handleSetFocusItemTrue('Notepad');
+                    handleSetFocusItemTrue(id);
                 }}
                 style={{
                     height: window.innerHeight <= 700 ? '80%' : '400px',
                     width: window.innerWidth <= 500 ? '90%' : '600px',
                     resize: 'none',
-                    ...(NotepadExpand.expand ? inlineStyleExpand('Notepad') : inlineStyle('Notepad')),
-                    display: NotepadExpand.show ? 'flex' : 'none',
+                    ...(state.expand ? inlineStyleExpand(id) : inlineStyle(id)),
+                    display: state.show ? 'flex' : 'none',
                     flexDirection: 'column',
-                    zIndex: NotepadExpand.zIndex,
+                    zIndex: state.zIndex,
                 }}
             >
                 {/* Title Bar */}
                 <div
                     className="folder_dragbar-resumefile folder_dragbar-notepad" // Combined classes for styling and drag handle
-                    style={{ background: NotepadExpand.focusItem ? themeDragBar : '#757579' }}
+                    style={{ background: state.focusItem ? themeDragBar : '#757579' }}
                 >
                     <div className="folder_barname-resumefile">
                         <img src={imageMapping('Notepad')} alt="Notepad" style={{ width: '16px', height: '16px', marginRight: '5px' }} />
-                        <span>Untitled - Notepad</span>
+                        <span>{title || 'Untitled - Notepad'}</span>
                     </div>
                     <div className="folder_barbtn-resumefile">
                         {/* Minimize */}
                         <div
                             onClick={!isTouchDevice ? (e) => {
                                 e.stopPropagation();
-                                setNotepadExpand(prev => ({ ...prev, hide: true, focusItem: false }));
+                                setState(prev => ({ ...prev, hide: true, focusItem: false }));
                             } : undefined}
                             onTouchEnd={(e) => {
                                 e.stopPropagation();
-                                setNotepadExpand(prev => ({ ...prev, hide: true, focusItem: false }));
+                                setState(prev => ({ ...prev, hide: true, focusItem: false }));
                             }}
                             onTouchStart={(e) => e.stopPropagation()}
                         >
@@ -128,20 +138,20 @@ Feel free to type your own notes here.
                         </div>
                         
                         {/* Maximize/Restore */}
-                        <div onClick={() => setNotepadExpand(prev => ({ ...prev, expand: !prev.expand }))}>
+                        <div onClick={() => setState(prev => ({ ...prev, expand: !prev.expand }))}>
                             <motion.div
-                                className={`expand-resumefile ${NotepadExpand.expand ? 'full' : ''}`}
+                                className={`expand-resumefile ${state.expand ? 'full' : ''}`}
                                 style={{ borderColor: 'grey' }}
                             ></motion.div>
-                            {NotepadExpand.expand && <div className="expand_2-resumefile"></div>}
+                            {state.expand && <div className="expand_2-resumefile"></div>}
                         </div>
 
                         {/* Close */}
                         <div>
                             <p
                                 className="x-resumefile"
-                                onClick={!isTouchDevice ? () => deleteTap('Notepad') : undefined}
-                                onTouchEnd={() => deleteTap('Notepad')}
+                                onClick={!isTouchDevice ? () => deleteTap(id) : undefined}
+                                onTouchEnd={() => deleteTap(id)}
                             >
                                 ×
                             </p>

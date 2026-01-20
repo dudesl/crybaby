@@ -292,7 +292,7 @@ function EmptyFolder({state, setState, refState, folderName, photoMode, paintMod
                     }}
                     
                     onDoubleClick={() => {
-                      (folderName === 'RecycleBin' && icon.name !== 'Cosas que no sirven') ? '' : handleShow(icon.name)
+                      (folderName === 'RecycleBin' && !['Cosas que no sirven', 'lo que ya no existe :C'].includes(icon.name)) ? '' : handleShow(icon.name)
                     }}                 
                     onClick={!isTouchDevice ? (e) => {
                       iconFocusIcon(icon.name);

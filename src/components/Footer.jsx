@@ -77,6 +77,7 @@ export default function Footer() {
         setShutdownWindow,
         ClearTOclippyUsernameFunction,
         clippyUsername,
+        notepadTitle,
      } = useContext(UseContext);
 
      
@@ -325,13 +326,15 @@ export default function Footer() {
         allSetItems.forEach((item) => {
 
           const itemName = item.name.toLowerCase().trim();
+          const targetItemName = item.name.toLowerCase().split(' ').join(''); // also normalized target name
+
           if(item.type === 'userCreatedFolder') { // for user created folder
           item.setter({
             focusItem: tap[index] === item.name,
             hide: tap[index] === item.name ? false : item.usestate.hide,
           });
         }
-          if(itemName === lowerCaseName) {
+          if(targetItemName === lowerCaseName) {
             item.setter(prev => ({...prev, focusItem: true}));
             if(item.usestate.hide) {
                 item.setter(prev => ({...prev, hide: false}));
@@ -347,7 +350,7 @@ export default function Footer() {
             }
           }
 
-          if(itemName !== lowerCaseName) {
+          if(targetItemName !== lowerCaseName) {
             item.setter(prev => ({...prev, focusItem: false}));
           }
         });
@@ -486,7 +489,12 @@ export default function Footer() {
                                 : item === 'RecycleBin' && recycleBinLength > 0 ? bin
                                 : imageMapping(item)} alt={''} />
                             }
-                            <p>{item}</p>
+                            <p>{
+                                (item === 'Notepad' && notepadTitle) ? notepadTitle : 
+                                item === 'Cosas que no sirven' ? 'Cosas que no sirven - Notepad' :
+                                item === 'lo que ya no existe :C' ? 'lo que ya no existe :C - Notepad' :
+                                item
+                            }</p>
                         </div>
                     ))}
                 </div>

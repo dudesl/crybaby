@@ -190,6 +190,8 @@ export function imageMapping (name, type) {
     case "NotePad":
     case "Notepad":
     case "notepad":
+    case "Cosas que no sirven":
+    case "lo que ya no existe :C":
       return notepad
 
     case "Store":

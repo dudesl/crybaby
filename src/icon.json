@@ -417,5 +417,16 @@
         "y": 2,
         "category": "Utilities",
         "description": "Un borrador de poema en la basura."
+    },
+    {
+        "name": "lo que ya no existe :C",
+        "pic": "notepad",
+        "folderId": "RecycleBin",
+        "size": 1,
+        "type": ".txt",
+        "x": 3,
+        "y": 3,
+        "category": "Utilities",
+        "description": "Otro borrador de poema en la basura."
     }
 ]
