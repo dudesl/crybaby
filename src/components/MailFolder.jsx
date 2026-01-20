@@ -1,6 +1,6 @@
 import UseContext from '../Context'
 import emailjs from '@emailjs/browser';
-import { useContext, useRef } from "react";
+import { useContext, useRef, useState, useEffect } from "react";
 import Draggable from 'react-draggable'
 import { motion } from 'framer-motion';
 import Mail from '../assets/mail.png'
@@ -25,6 +25,52 @@ function MailFolder() {
     deleteTap,
     iconFocusIcon,
    } = useContext(UseContext);
+
+  const [typedMessage, setTypedMessage] = useState("");
+  const fullMessage = `todavía recuerdo tus mails
+esos que leía a escondidas de mis viejos
+paranoia y el temblor
+la prisa de borrar el historial
+que parezca que en realidad no hubo nadie
+a veces me parece que de verdad
+no hubo nadie
+solo un fantasma
+que stalkeaba todas mis redes
+de vez en cuando un toque
+hey acá estoy!
+Y todo quedaba como si
+una mariposa fosforescente 
+atravesara mi cuarto
+apenas tan sutil
+el cambio de aire
+una mariposa de oro
+en mis zapatos
+todavía recuerdo tus mails 
+esos que veía a escondidas de mis viejos
+se parecen a unos anteojos de sol
+olvidados en el fondo de una pileta`;
+
+  useEffect(() => {
+    let timeoutId;
+    
+    if (MailExpand.show || MailExpand.minimize) {
+      if (typedMessage.length < fullMessage.length) {
+        // Random typing speed between 30ms and 100ms
+        const typingSpeed = Math.random() * (100 - 30) + 30;
+        
+        timeoutId = setTimeout(() => {
+          setTypedMessage(fullMessage.slice(0, typedMessage.length + 1));
+        }, typingSpeed);
+      }
+    } else {
+        // Reset typing if closed? Or keep it? 
+        // If we want it to restart every time it opens:
+        setTypedMessage("");
+    }
+
+    return () => clearTimeout(timeoutId);
+  }, [typedMessage, MailExpand.show, MailExpand.minimize]);
+
 
 // ---------------------- EMAIL JS ---------------------------------------
 
@@ -194,28 +240,13 @@ const form = useRef();
                   <input className="myemail_container" type="email" name="from_email" ref={focusEmail} style={{background: 'white'}} defaultValue="" />
                 </div>
               </div>
-              <textarea name="message" required placeholder='Enter your message here...' defaultValue={`todavía recuerdo tus mails
-esos que leía a escondidas de mis viejos
-paranoia y el temblor
-la prisa de borrar el historial
-que parezca que en realidad no hubo nadie
-a veces me parece que de verdad
-no hubo nadie
-solo un fantasma
-que stalkeaba todas mis redes
-de vez en cuando un toque
-hey acá estoy!
-Y todo quedaba como si
-una mariposa fosforescente 
-atravesara mi cuarto
-apenas tan sutil
-el cambio de aire
-una mariposa de oro
-en mis zapatos
-todavía recuerdo tus mails 
-esos que veía a escondidas de mis viejos
-se parecen a unos anteojos de sol
-olvidados en el fondo de una pileta`} />
+              <textarea 
+                name="message" 
+                required 
+                placeholder='Enter your message here...' 
+                value={typedMessage}
+                readOnly
+              />
             </form>
           </div>
         </div>
