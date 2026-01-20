@@ -61,4 +61,4 @@ Este proyecto está construido con React y no utiliza componentes de estilo pref
 *   **Librerías principales**: React Draggable, Framer-motion, Webamp, react-calendar.
 *   **Backend**: Node, Express y MongoDB para funcionalidades de chat y noticias.
 
-[Live Demo](https://yuteoctober.github.io/wins95Portfolio/)
+[Live Demo](https://dudesl.github.io/crybaby/)
