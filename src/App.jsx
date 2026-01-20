@@ -273,6 +273,9 @@ function App() {
   const [Poem2Expand, setPoem2Expand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
+  const [Poem3Expand, setPoem3Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
   const [notepadContent, setNotepadContent] = useState('');
   const [notepadTitle, setNotepadTitle] = useState('Untitled - Notepad');
 
@@ -1214,7 +1217,101 @@ un .rar con las canciones que me dedicaste
 lo que ya no existe
 tus pasajes falsos a argentina 
 tus cuentas fakes 
-tu amor fake
+            tu amor fake
+`}
+        />
+        <Notepad
+            id="poema"
+            state={Poem3Expand}
+            setState={setPoem3Expand}
+            title="poema - Notepad"
+            content={`estamos sentados en el cordón de la vereda
+apenas se oye el rumor metálico 
+de las latas anunciando el final de la fiesta
+tenemos hambre pero no queremos movernos
+un perro pequeño aúlla
+las manos nerviosas de las chicas parando un taxi
+suenan igual que ese perro
+somos siete pero entramos todas 
+si nos apretamos bien
+ella piensa en el cuerpo de esas chicas hermosas
+pezoneras
+           saquitos
+                   anteojos falsos
+                                brillitos y sandalias
+un cuerpo es una prisión hermosa
+donde no siempre queremos estar
+el taxi se aleja
+¿viste como mandibuleaba el viejo? 
+no supo que contestar
+me siento como el esquiador del jueguito del yeti
+del windows 3.1
+¿sabías que la banda sonora del anuncio
+del windows 95 
+fue start me out de los rollings stones?
+ahora no puedo dejar de pensar en esa canción
+tengo las manos llenas de grasa
+y ella es lenta
+una máquina lenta
+toda discusión es imposible si no suena 
+una canción de adele de fondo
+y ahora ¿qué sigue?
+¿vas a hacer llorar a un hombre adulto?
+¿me vas a decir que las gomitas más ricas 
+son las verdes?
+¿qué los mejores nombres para gatitos 
+son los que empiezan con f?
+ella se puso a adivinar de que marca 
+eran las colillas desparramadas 
+estar solo se parece al caer accidentado
+de un cigarrillo recién prendido
+todavía es de noche y hace frío
+estamos con un montón de amigos
+pero vos pareces no estar
+pienso en cosas asquerosas
+y recuerdo que pensamos una vez
+en comprar carne
+y dejarla encerrada en uno de los compartimentos
+del super para que se pudra
+me gustaría ser como vos pero 
+soy un rayo de menos unidades de luz
+que lo que queda de mí mismo
+estar cerca de todo lo que sos
+es tan difícil como pasear por una ciudad
+con un GPS descompuesto
+y un GPS descompuesto sos vos
+sin contestar mis mensajes a la madrugada
+soy yo mirando el techo sin encontrar el sueño.
+Es mi cuerpo y el resto del mundo
+los cigarrillos apretados de tus amigos 
+en mi cenicero
+paso mi mano enfrente de tu cara
+¿a dónde estás?
+lejos de esta ciudad de birra caliente
+decís con rabia
+ahora más cerca de vos veo las mismas cosas
+análisis de sangre 
+               semillas para aves
+                       moho en tazas de té olvidadas
+acudir a tu asombro 
+es como bajar a un pozo de fuego
+y recoger todas las monedas
+para comprar tu deseo
+pero todo es mucho más triste
+cuando descubrís que dios
+es una drag queen
+y que la noche terminó hace rato
+con el rumor de las latas
+y las chicas apretadas en un taxi
+cruzando la ciudad de punta a punta
+no me queda otra cosa que acompañarte 
+a la parada del bondi
+pero vos ya habías decidido
+que tu papá vendría a llevarse
+a vos y tus amigos
+y no nene
+en ese auto
+entramos todos apretados
 `}
         />
         <Patch/>
@@ -1506,6 +1603,7 @@ function ObjectState() {
     { name: 'Notepad',     setter: setNotepadExpand,    usestate: NotepadExpand,    color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     { name: 'Cosas que no sirven', setter: setPoem1Expand, usestate: Poem1Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     { name: 'lo que ya no existe :C', setter: setPoem2Expand, usestate: Poem2Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'poema', setter: setPoem3Expand, usestate: Poem3Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     // { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     
@@ -1588,6 +1686,18 @@ function handleShow(name) {
       return;
   }
 
+  if(name === 'poema') {
+      setPoem3Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('poema');
+      setTap(prevTap => {
+        if (!prevTap.includes('poema')) {
+          return [...prevTap, 'poema'];
+        }
+        return prevTap;
+      });
+      return;
+  }
+
   if(name === '' || !name) return;
 
   const lowerCaseName = name.toLowerCase().split(' ').join('');
@@ -1638,10 +1748,8 @@ function handleShow(name) {
       // Your existing special cases...
       if(lowerCaseName === 'mail') clippySendemailfunction();
       if(lowerCaseName === 'winamp') clippySongFunction();
-      if(lowerCaseName === 'msn') clippyUsernameFunction();
       if(lowerCaseName === 'mail') clippySendemailfunction();
         if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
         if(lowerCaseName === 'nft') {
           handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
           handleShow('Internet');
@@ -1742,7 +1850,6 @@ function handleShowMobile(name) {
       }, 100);
         if(lowerCaseName === 'mail') clippySendemailfunction();
         if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
         if(lowerCaseName === 'nft') {
           handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
           handleShow('Internet');

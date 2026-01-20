@@ -26,7 +26,10 @@ export const clippyPhrase = {
         { phrase: "Tomar un cuerpo es una forma de rendirse.", animation: clippy1 },
         { phrase: "¿Acaso es posible dormir con tanto adentro?", animation: clippy2 },
         { phrase: "Todo lo que es silencio se parece a eso que casi casi iba a existir.", animation: clippy3 },
-        { phrase: "Los chicos que más me gustan viven dentro de una nube de humo.", animation: clippy5 }
+        { phrase: "Los chicos que más me gustan viven dentro de una nube de humo.", animation: clippy5 },
+        { phrase: "shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", animation: clippy6 },
+        { phrase: "tus ronquidos hacen eco en los resortes del colchón", animation: clippy7 },
+        { phrase: "ey!, ¿tenés las cámara apagada?", animation: clippy1 }
     ],
     interruption: [{ phrase: "Turrito mío, no se preguntan cosas importantes en medio de una fiesta.", animation: clippyNo }]
 };

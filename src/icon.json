@@ -242,15 +242,6 @@
         "y": 24
     },
     {
-        "name": "010",
-        "pic": "Jpeg",
-        "folderId": "RecycleBin",
-        "size": 50,
-        "type": ".jpeg",
-        "x": 25,
-        "y": 25
-    },
-    {
         "name": "011",
         "pic": "Jpeg",
         "folderId": "Picture",
@@ -397,17 +388,6 @@
         "y": 39
     },
     {
-        "name": "Notepad",
-        "pic": "notepad",
-        "folderId": "Desktop",
-        "size": 150,
-        "type": ".exe",
-        "x": 40,
-        "y": 40,
-        "category": "Utilities",
-        "description": "Simple text editor for basic text files."
-    },
-    {
         "name": "Cosas que no sirven",
         "pic": "notepad",
         "folderId": "RecycleBin",
@@ -428,5 +408,16 @@
         "y": 3,
         "category": "Utilities",
         "description": "Otro borrador de poema en la basura."
+    },
+    {
+        "name": "poema",
+        "pic": "notepad",
+        "folderId": "Desktop",
+        "size": 1,
+        "type": ".txt",
+        "x": 41,
+        "y": 41,
+        "category": "Utilities",
+        "description": "Un poema en el escritorio."
     }
 ]
