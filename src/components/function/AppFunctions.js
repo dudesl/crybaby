@@ -331,7 +331,7 @@ if (now - lastTapTime < 300) {
     case 'Nft': window.open('https://opennft.netlify.app/', '_blank'); break;
     case 'Note': window.open('https://fullstack-stickynotes.netlify.app/', '_blank'); break;
     case 'Type': window.open('https://yuteoctober.github.io/typingGame/', '_blank'); break;
-    case 'Github': window.open('https://github.com/Yuteoctober/wins95Portfolio/', '_blank'); break;
+    case 'Github': window.open('https://github.com/dudesl/crybaby', '_blank'); break;
     case '3dObject': window.open('https://yuteoctober.github.io/3d_book/', '_blank'); break;
     case 'Fortune': window.open('https://yuteoctober.github.io/week_fortune/', '_blank'); break;
     default: break; 

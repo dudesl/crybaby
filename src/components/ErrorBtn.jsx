@@ -79,7 +79,7 @@ function ErrorBtn({themeDragBar, stateVal, text, setStateVal, runOpenFuction}) {
                 return removeLocalStorage();
 
             case "github": 
-                return window.open('https://github.com/Yuteoctober/wins95Portfolio/', '_blank');
+                return window.open('https://github.com/dudesl/crybaby', '_blank');
 
             case "webresume": 
                 
