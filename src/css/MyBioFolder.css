@@ -178,7 +178,8 @@
     margin: 0 auto;
     margin-top: 0;
     background: #c5c4c4;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     word-break: break-word;
     grid-template-areas: 
     /* 'bio_h1 bio_h1' */
@@ -279,7 +280,7 @@
     text-decoration: underline;
     color: blue;
     font-weight: bolder;
-    font-size: 15px;
+    font-size: 12px;
 }
 
 .folder_content-bio a:hover {
