@@ -267,6 +267,8 @@ function App() {
   const [NotepadExpand, setNotepadExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
+  const [notepadContent, setNotepadContent] = useState('');
+
   const [StoreExpand, setStoreExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
   
@@ -1002,6 +1004,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     ErrorPopup, setErrorPopup,
     remountRunPosition,
     NotepadExpand, setNotepadExpand,
+    notepadContent, setNotepadContent,
   }
 
 
@@ -1472,6 +1475,43 @@ function iconFocusIcon(name) { // if focus on one, the rest goes unfocus
 
 function handleShow(name) {
   setRightClickDefault(false);
+
+  if(name === 'Notepad') {
+      setNotepadContent('');
+  }
+
+  if(name === 'Cosas que no sirven') {
+      setNotepadContent(`siempre guardo cosas que no sirven
+cosas como
+cáscaras de maní
+y máscaras del live action del rey león
+cosas como celulares del 2010
+libros usados del mapa cultural de buenos aires
+una guía de rutas de valparaíso de 1995
+una media sin pareja
+una placa de video de una pentium
+cassettes con cintas cortadas
+también compro cosas como
+cartas perfumadas donde escribo 
+mil veces tu nombre
+con lapiceras de brillitos
+el dominio de una página para enviarte sms gratis
+una cuenta de msn que se llama
+núúbéésíítáá.ééstréélláádáá@hotmail.com
+una foto tuya sacada de tu fotolog
+donde salís en una pileta con todos tus amigos
+y tu perro que siempre huele muy mal
+tu cepillo de dientes que robé de la basura
+(ya sé que soy un asco)
+un ticket por un servicio de stalker 
+a tus redes sociales
+traté de comprarme una vida
+pero no pude
+`);
+      setNotepadExpand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('Notepad');
+      return;
+  }
 
   if(name === '' || !name) return;
 

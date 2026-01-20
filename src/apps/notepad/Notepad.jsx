@@ -15,9 +15,10 @@ function Notepad() {
         inlineStyle,
         deleteTap,
         imageMapping,
+        notepadContent,
     } = useContext(UseContext);
 
-    const [text, setText] = useState(`README.TXT
+    const defaultText = `README.TXT
 
 Windows 95
 Copyright Microsoft Corporation 1981-1995.
@@ -40,7 +41,19 @@ WELCOME TO CRYBABY OS
 ---------------------
 This is a simulated environment. 
 Feel free to type your own notes here.
-`);
+`;
+
+    const [text, setText] = useState(defaultText);
+
+    useEffect(() => {
+        if (NotepadExpand.show) {
+            if (notepadContent) {
+                setText(notepadContent);
+            } else {
+                setText(defaultText);
+            }
+        }
+    }, [NotepadExpand.show, notepadContent]);
 
     const nodeRef = useRef(null);
 
