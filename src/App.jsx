@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, } from 'react'
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import UserContext from './Context'
 import { Filter } from 'bad-words';
 import badword from './badword'
@@ -21,7 +21,7 @@ import OpenProject from './components/OpenProject';
 import WindowsShutdown from './components/WindowsShutdown';
 import BgSetting from './components/BgSetting';
 import Run from './components/Run';
-import Notification from './components/Notification';
+const Notification = lazy(() => import('./components/Notification'));
 import BTC from './components/BTC';
 import EmptyFolder from './components/EmptyFolder';
 import ErrorBtn from './components/ErrorBtn';
@@ -33,7 +33,7 @@ import SpinningCat from './components/SpinningCat';
 import Patch from './components/Patch';
 import WindowsDragLogin from './components/WindowsDragLogin';
 import TaskManager from './components/TaskManager';
-import PoemViewer from './components/PoemViewer';
+import Notepad from './apps/notepad/Notepad';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
   handleDoubleClickiframe, handleDoubleTapiframeMobile,
@@ -41,6 +41,8 @@ import { StyleHide, imageMapping,
   handleDoubleClickPhotoOpen,
  } from './components/function/AppFunctions';
 
+
+import { msnMessages } from './mockData/msnMessages';
 
 function App() {
   const [itemIsBeingDeleted, setItemIsBeingDeleted] = useState('')
@@ -225,7 +227,7 @@ function App() {
   const [desktopIcon, setDesktopIcon] = useState(() => {
   const localItems = localStorage.getItem('icons');
 
-  const deleteIcon = ['Cat', 'AiAgent','Winamp','Paint','3dObject'];
+  const deleteIcon = ['Cat', 'AiAgent','Winamp','Paint','3dObject', 'Resume', 'Project', 'ResumeFile', 'Store', 'Bitcoin'];
 
   const filteredItems = iconInfo.filter(item => !deleteIcon.includes(item.name));
 
@@ -262,31 +264,25 @@ function App() {
   const [TaskManagerExpand, setTaskManagerExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
+  const [NotepadExpand, setNotepadExpand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [Poem1Expand, setPoem1Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [Poem2Expand, setPoem2Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [Poem3Expand, setPoem3Expand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
+  const [notepadContent, setNotepadContent] = useState('');
+  const [notepadTitle, setNotepadTitle] = useState('Untitled - Notepad');
+
   const [StoreExpand, setStoreExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
   
   const [btcShow, setBtcShow] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-
-  const [Poema0Expand, setPoema0Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema1Expand, setPoema1Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema2Expand, setPoema2Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema3Expand, setPoema3Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema4Expand, setPoema4Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema5Expand, setPoema5Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema6Expand, setPoema6Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema7Expand, setPoema7Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema8Expand, setPoema8Expand] = useState(
-    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
-  const [Poema9Expand, setPoema9Expand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
   const [UserCreatedFolder, setUserCreatedFolder] = useState(() => {
@@ -339,14 +335,14 @@ function App() {
   const allClears = [ClearTOclippyThanksYouFunction, ClearTOclippySendemailfunction, ClearTOSongfunction, ClearTOclippyUsernameFunction];
 
   useEffect(() => { // force user to update version by clearing their local storage!
-    setTimeout(() => {
-      handleShow('Patch');
-    }, 2500);
+    // setTimeout(() => {
+    //   handleShow('Patch');
+    // }, 2500);
     
-    if(!desktopIcon.find(icon => icon.name === 'Store')) {
-      localStorage.clear();
-      location.reload();
-    }
+    // if(!desktopIcon.find(icon => icon.name === 'Store')) {
+    //   localStorage.clear();
+    //   location.reload();
+    // }
   },[])
 
 
@@ -476,88 +472,40 @@ useEffect(() => {
 
 
     const connectWebSocket = async () => {
-      
-      try {
-
-        // Wake up the Render backend
-        await fetch('https://notebackend-wrqt.onrender.com/ping');
-
-        // Close existing socket if still open or connecting
-        if (socket.current && socket.current.readyState !== WebSocket.CLOSED) {
-          // Remove old listeners
-          socket.current.onopen = null;
-          socket.current.onclose = null;
-          socket.current.onerror = null;
-          socket.current.onmessage = null;
-
-          // Close and wait for complete shutdown
-          socket.current.close();
-
-          await new Promise(resolve => {
-            socket.current.onclose = () => {
-              setWebsocketConnection(false);
-              resolve();
-            };
-          });
-        }
-
-        // Create new WebSocket instance
-        socket.current = new WebSocket('wss://notebackend-wrqt.onrender.com');
-
-        socket.current.onopen = () => {
-          console.log('WebSocket connected');
-          getChat()
-          setWebsocketConnection(true);
-          setLoading(false);
-        };
-
-        socket.current.onmessage = (event) => {
-          const data = JSON.parse(event.data);
-
-          if (data.count !== undefined) {
-            setOnlineUser(data.count);
-          }
-
-          if (data.key) {
-            setKeyChatSession(data.key);
-          } 
-          if (data.ring) {
-            setRingMsn(true)
-          }
-          else if (data.name && data.chat) {
-            setChatData(prevData => [...prevData, data]);
-            setLoadedMessages(prev => [...prev, data]);
-            setAllowNoti(true);
-
-            setTimeout(() => {
-              endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-            }, 100);
-          }
-        };
-
-        socket.current.onerror = (error) => {
-          console.error('WebSocket error:', error);
-          setLoading(false);
-          setWebsocketConnection(false);
-        };
-
-        socket.current.onclose = () => {
-          console.log('🔌 WebSocket closed');
-          setWebsocketConnection(false);
-        };
-
-      } catch (err) {
-        console.error('WebSocket connection error:', err);
-        setLoading(false);
-        setWebsocketConnection(false);
-      }
+      // Mock logic moved to useEffect watching MSNExpand.show
     };
 
     useEffect(() => {
+      if (MSNExpand.show && !websocketConnection) {
+        console.log('Starting mock conversation...');
+        setWebsocketConnection(true); // Fake connection to show UI
+        
+        let accumulatedDelay = 0;
+
+        msnMessages.forEach((msg) => {
+          accumulatedDelay += (msg.delay || 1000);
+          setTimeout(() => {
+            setChatData(prev => [...prev, msg]);
+            setLoadedMessages(prev => [...prev, msg]);
+            setAllowNoti(true);
+            
+            setTimeout(() => {
+              endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
+            }, 100);
+          }, accumulatedDelay);
+        });
+      }
+    }, [MSNExpand.show]);
+
+    useEffect(() => {
       setLoading(true);
-      connectWebSocket();
+      // Simulate initial loading since we are not connecting to WebSocket immediately
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 1500);
 
       return () => {
+        clearTimeout(timer);
         if (socket.current) {
           socket.current.onopen = null;
           socket.current.onclose = null;
@@ -1065,16 +1013,9 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     reMountRun, setReMountRun,
     ErrorPopup, setErrorPopup,
     remountRunPosition,
-    Poema0Expand, setPoema0Expand,
-    Poema1Expand, setPoema1Expand,
-    Poema2Expand, setPoema2Expand,
-    Poema3Expand, setPoema3Expand,
-    Poema4Expand, setPoema4Expand,
-    Poema5Expand, setPoema5Expand,
-    Poema6Expand, setPoema6Expand,
-    Poema7Expand, setPoema7Expand,
-    Poema8Expand, setPoema8Expand,
-    Poema9Expand, setPoema9Expand,
+    NotepadExpand, setNotepadExpand,
+    notepadContent, setNotepadContent,
+    notepadTitle, setNotepadTitle,
   }
 
 
@@ -1205,11 +1146,181 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         />
         <Store/>
         <TaskManager/>
+        <Notepad/>
+        <Notepad
+            id="Cosas que no sirven"
+            state={Poem1Expand}
+            setState={setPoem1Expand}
+            title="Cosas que no sirven - Notepad"
+            content={`siempre guardo cosas que no sirven
+cosas como
+cáscaras de maní
+y máscaras del live action del rey león
+cosas como celulares del 2010
+libros usados del mapa cultural de buenos aires
+una guía de rutas de valparaíso de 1995
+una media sin pareja
+una placa de video de una pentium
+cassettes con cintas cortadas
+también compro cosas como
+cartas perfumadas donde escribo 
+mil veces tu nombre
+con lapiceras de brillitos
+el dominio de una página para enviarte sms gratis
+una cuenta de msn que se llama
+núúbéésíítáá.ééstréélláádáá@hotmail.com
+una foto tuya sacada de tu fotolog
+donde salís en una pileta con todos tus amigos
+y tu perro que siempre huele muy mal
+tu cepillo de dientes que robé de la basura
+(ya sé que soy un asco)
+un ticket por un servicio de stalker 
+a tus redes sociales
+traté de comprarme una vida
+pero no pude
+`}
+        />
+        <Notepad
+            id="lo que ya no existe :C"
+            state={Poem2Expand}
+            setState={setPoem2Expand}
+            title="lo que ya no existe :C - Notepad"
+            content={`lo que ya no existe :C
+mi vestido de 15 
+un archivo con el historial del msn
+donde me dijiste hola por primera vez
+lo que ya no existe 
+lo que no es real en mi cuerpo lo es mucho menos en el tuyo
+lo que ya no existe tus mails románticos del 2009 
+esos que se parecen al deseo amargo de incendiar 
+una casa de muñecas con nuestros padres adentro 
+lo que ya no existe el chip de personal 
+que mamá rompió para que no me llamaras 
+las uñas que me comía en el recreo 
+(i’m not okay i promise) 
+lo que ya no existe un paint con parejitas emos mal dibujadas 
+(la única norma que rompimos en la escuela fue la de no pensarnos)
+lo que ya no existe 
+my immortal descargado del ares
+un motorola c139 AT bajo el agua. 
+un mp3 que reproduce tu canción favorita 
+una y otra vez 
+una y otra vez 
+la forma tan oscura de llamarte en delay 
+lo que ya no existe 
+que no atiendas/ mi peor pesadilla
+lo que ya no existe
+un metroflog con poemas para vos
+un gif de sakura cardcaptors brillando horriblemente 
+desde los pies de mi cama 
+un .rar con las canciones que me dedicaste 
+lo que ya no existe
+tus pasajes falsos a argentina 
+tus cuentas fakes 
+            tu amor fake
+`}
+        />
+        <Notepad
+            id="poema"
+            state={Poem3Expand}
+            setState={setPoem3Expand}
+            title="poema - Notepad"
+            content={`estamos sentados en el cordón de la vereda
+apenas se oye el rumor metálico 
+de las latas anunciando el final de la fiesta
+tenemos hambre pero no queremos movernos
+un perro pequeño aúlla
+las manos nerviosas de las chicas parando un taxi
+suenan igual que ese perro
+somos siete pero entramos todas 
+si nos apretamos bien
+ella piensa en el cuerpo de esas chicas hermosas
+pezoneras
+           saquitos
+                   anteojos falsos
+                                brillitos y sandalias
+un cuerpo es una prisión hermosa
+donde no siempre queremos estar
+el taxi se aleja
+¿viste como mandibuleaba el viejo? 
+no supo que contestar
+me siento como el esquiador del jueguito del yeti
+del windows 3.1
+¿sabías que la banda sonora del anuncio
+del windows 95 
+fue start me out de los rollings stones?
+ahora no puedo dejar de pensar en esa canción
+tengo las manos llenas de grasa
+y ella es lenta
+una máquina lenta
+toda discusión es imposible si no suena 
+una canción de adele de fondo
+y ahora ¿qué sigue?
+¿vas a hacer llorar a un hombre adulto?
+¿me vas a decir que las gomitas más ricas 
+son las verdes?
+¿qué los mejores nombres para gatitos 
+son los que empiezan con f?
+ella se puso a adivinar de que marca 
+eran las colillas desparramadas 
+estar solo se parece al caer accidentado
+de un cigarrillo recién prendido
+todavía es de noche y hace frío
+estamos con un montón de amigos
+pero vos pareces no estar
+pienso en cosas asquerosas
+y recuerdo que pensamos una vez
+en comprar carne
+y dejarla encerrada en uno de los compartimentos
+del super para que se pudra
+me gustaría ser como vos pero 
+soy un rayo de menos unidades de luz
+que lo que queda de mí mismo
+estar cerca de todo lo que sos
+es tan difícil como pasear por una ciudad
+con un GPS descompuesto
+y un GPS descompuesto sos vos
+sin contestar mis mensajes a la madrugada
+soy yo mirando el techo sin encontrar el sueño.
+Es mi cuerpo y el resto del mundo
+los cigarrillos apretados de tus amigos 
+en mi cenicero
+paso mi mano enfrente de tu cara
+¿a dónde estás?
+lejos de esta ciudad de birra caliente
+decís con rabia
+ahora más cerca de vos veo las mismas cosas
+análisis de sangre 
+               semillas para aves
+                       moho en tazas de té olvidadas
+acudir a tu asombro 
+es como bajar a un pozo de fuego
+y recoger todas las monedas
+para comprar tu deseo
+pero todo es mucho más triste
+cuando descubrís que dios
+es una drag queen
+y que la noche terminó hace rato
+con el rumor de las latas
+y las chicas apretadas en un taxi
+cruzando la ciudad de punta a punta
+no me queda otra cosa que acompañarte 
+a la parada del bondi
+pero vos ya habías decidido
+que tu papá vendría a llevarse
+a vos y tus amigos
+y no nene
+en ese auto
+entramos todos apretados
+`}
+        />
         <Patch/>
         <SpinningCat/>
         <NewsApp/>
         <RightClickWindows/>
-        <Notification/>
+        <Suspense fallback={null}>
+          <Notification/>
+        </Suspense>
         <Shutdown/>
         <MyComputer/>
         <MyBioFolder/>
@@ -1224,16 +1335,6 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <BgSetting/>
         <Run/>
         <BTC/>
-        {Poema0Expand.show && <PoemViewer poemName="Poema 0" />}
-        {Poema1Expand.show && <PoemViewer poemName="Poema 1" />}
-        {Poema2Expand.show && <PoemViewer poemName="Poema 2" />}
-        {Poema3Expand.show && <PoemViewer poemName="Poema 3" />}
-        {Poema4Expand.show && <PoemViewer poemName="Poema 4" />}
-        {Poema5Expand.show && <PoemViewer poemName="Poema 5" />}
-        {Poema6Expand.show && <PoemViewer poemName="Poema 6" />}
-        {Poema7Expand.show && <PoemViewer poemName="Poema 7" />}
-        {Poema8Expand.show && <PoemViewer poemName="Poema 8" />}
-        {Poema9Expand.show && <PoemViewer poemName="Poema 9" />}
         <Dragdrop/>
         <Footer/>
       </UserContext.Provider>
@@ -1438,64 +1539,14 @@ function handleDrop(e, name, target, oldFolderID) {
 
 
     function ringMsnOff() {
-
-      if(socket.current) {
-        socket.current.send(JSON.stringify({ ring: true }));
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
+      console.log('Ring disabled.');
     }
 
   
     async function createChat() { // create chat
-      const filter = new Filter();
-  
-      setTimeout(() => {
-          setSendDisable(false);
-      }, 20000);
-  
-      setSendDisable(true);
-
-  
-      if (chatValue.trim().length === 0) {
-          setSendDisable(false);
-          return;
-      }
-  
-      const offendedWords = badword(); // imported another file
-      offendedWords.forEach(word => filter.addWords(word));
-  
-      const newChatVal = filter.clean(chatValue);
-      const payload = {
-          chat: newChatVal,
-          key: KeyChatSession,
-          mouse: detectMouse,
-          touch: isTouchDevice,
-          chatBotActive: chatBotActive,
-      };
-
-      if (userNameValue.trim().length < 1) {
-        payload.name = 'Anonymous'
-      }
-  
-      if (userNameValue.trim().length > 0) {
-          const cleanedName = filter.clean(userNameValue);
-          payload.name = cleanedName;
-      }
-  
-      // Send the payload via WebSocket
-      if (socket.current) { // Check if socket is initialized
-          socket.current.send(JSON.stringify(payload));
-          console.log(payload)
-      } else {
-          console.error('WebSocket is not initialized.');
-      }
-  
-      // Clear the chat input field and reset sendDisable
+      console.log('Chat creation disabled.');
       setChatValue('');
-      setSendDisable(false);
-      console.log('Chat message sent:', payload);
-  }
+    }
 
 
 // Function to fetch chat data
@@ -1526,9 +1577,9 @@ function ObjectState() {
   return [
    
     { name: 'About',       setter: setMybioExpand,      usestate: MybioExpand,      color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
-    { name: 'Resume',      setter: setResumeExpand,     usestate: ResumeExpand,     color: 'rgba(65, 138, 68, 0.85)', size: 'small' },
-    { name: 'Project',     setter: setProjectExpand,    usestate: ProjectExpand,    color: 'rgba(211, 117, 0, 0.85)', size: 'small' },
-    { name: 'Picture',     setter: setPictureExpand,    usestate: pictureExpand,    color: 'rgba(85, 50, 148, 0.85)', size: 'large' },
+    // { name: 'Resume',      setter: setResumeExpand,     usestate: ResumeExpand,     color: 'rgba(65, 138, 68, 0.85)', size: 'small' },
+    // { name: 'Project',     setter: setProjectExpand,    usestate: ProjectExpand,    color: 'rgba(211, 117, 0, 0.85)', size: 'small' },
+    // { name: 'Picture',     setter: setPictureExpand,    usestate: pictureExpand,    color: 'rgba(85, 50, 148, 0.85)', size: 'large' },
     { name: 'Mail',        setter: setMailExpand,       usestate: MailExpand,       color: 'rgba(178, 26, 77, 0.85)', size: 'small' },
     { name: 'Nft',         setter: setNftExpand,        usestate: NftExpand,        color: 'rgba(142, 29, 126, 0.85)', size: 'small' },
     { name: 'Note',        setter: setNoteExpand,       usestate: NoteExpand,       color: 'rgba(114, 81, 54, 0.85)', size: 'small' },
@@ -1536,7 +1587,7 @@ function ObjectState() {
     { name: '3dObject',    setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
     { name: 'Fortune',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(224, 88, 43, 0.85)', size: 'small' },
     { name: 'Winamp',      setter: setWinampExpand,     usestate: WinampExpand,     color: 'rgba(105, 136, 145, 0.85)', size: 'small' },
-    { name: 'ResumeFile',  setter: setResumeFileExpand, usestate: ResumeFileExpand, color: 'rgba(133, 165, 67, 0.85)', size: 'small' },
+    // { name: 'ResumeFile',  setter: setResumeFileExpand, usestate: ResumeFileExpand, color: 'rgba(133, 165, 67, 0.85)', size: 'small' },
     { name: 'MineSweeper', setter: setMineSweeperExpand,usestate: MineSweeperExpand,color: 'rgba(187, 51, 48, 0.85)', size: 'small' },
     { name: 'MSN',         setter: setMSNExpand,        usestate: MSNExpand,        color: 'rgba(52, 70, 143, 0.85)', size: 'small' },
     { name: 'Internet',    setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
@@ -1549,18 +1600,12 @@ function ObjectState() {
     { name: 'Paint',       setter: setPaintExpand,      usestate: PaintExpand,      color: 'rgba(193, 178, 46, 0.85)', size: 'small' },
     { name: 'Utility',     setter: setUtilityExpand,    usestate: UtilityExpand,    color: 'rgba(116, 85, 54, 0.85)', size: 'small' },
     { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
-    { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
+    { name: 'Notepad',     setter: setNotepadExpand,    usestate: NotepadExpand,    color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'Cosas que no sirven', setter: setPoem1Expand, usestate: Poem1Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'lo que ya no existe :C', setter: setPoem2Expand, usestate: Poem2Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'poema', setter: setPoem3Expand, usestate: Poem3Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    // { name: 'Store',       setter: setStoreExpand,      usestate: StoreExpand,      color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
     { name: 'Bitcoin',         setter: setBtcShow,          usestate: btcShow,          color: 'rgba(132, 140, 207, 0.85)', size: 'small' },
-    { name: 'Poema 0',         setter: setPoema0Expand,     usestate: Poema0Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 1',         setter: setPoema1Expand,     usestate: Poema1Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 2',         setter: setPoema2Expand,     usestate: Poema2Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 3',         setter: setPoema3Expand,     usestate: Poema3Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 4',         setter: setPoema4Expand,     usestate: Poema4Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 5',         setter: setPoema5Expand,     usestate: Poema5Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 6',         setter: setPoema6Expand,     usestate: Poema6Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 7',         setter: setPoema7Expand,     usestate: Poema7Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 8',         setter: setPoema8Expand,     usestate: Poema8Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
-    { name: 'Poema 9',         setter: setPoema9Expand,     usestate: Poema9Expand,     color: 'rgba(255, 255, 255, 0.85)', size: 'small' },
     
     // Add user folders dynamically with individual state management
     ...UserCreatedFolder.map(folder => ({
@@ -1612,6 +1657,47 @@ function iconFocusIcon(name) { // if focus on one, the rest goes unfocus
 function handleShow(name) {
   setRightClickDefault(false);
 
+  if(name === 'Notepad') {
+      setNotepadContent('');
+      setNotepadTitle('Untitled - Notepad');
+  }
+
+  if(name === 'Cosas que no sirven') {
+      setPoem1Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('Cosas que no sirven');
+      setTap(prevTap => {
+        if (!prevTap.includes('Cosas que no sirven')) {
+          return [...prevTap, 'Cosas que no sirven'];
+        }
+        return prevTap;
+      });
+      return;
+  }
+
+  if(name === 'lo que ya no existe :C') {
+      setPoem2Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('lo que ya no existe :C');
+      setTap(prevTap => {
+        if (!prevTap.includes('lo que ya no existe :C')) {
+          return [...prevTap, 'lo que ya no existe :C'];
+        }
+        return prevTap;
+      });
+      return;
+  }
+
+  if(name === 'poema') {
+      setPoem3Expand(prev => ({ ...prev, show: true }));
+      handleSetFocusItemTrue('poema');
+      setTap(prevTap => {
+        if (!prevTap.includes('poema')) {
+          return [...prevTap, 'poema'];
+        }
+        return prevTap;
+      });
+      return;
+  }
+
   if(name === '' || !name) return;
 
   const lowerCaseName = name.toLowerCase().split(' ').join('');
@@ -1662,10 +1748,8 @@ function handleShow(name) {
       // Your existing special cases...
       if(lowerCaseName === 'mail') clippySendemailfunction();
       if(lowerCaseName === 'winamp') clippySongFunction();
-      if(lowerCaseName === 'msn') clippyUsernameFunction();
       if(lowerCaseName === 'mail') clippySendemailfunction();
         if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
         if(lowerCaseName === 'nft') {
           handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
           handleShow('Internet');
@@ -1766,7 +1850,6 @@ function handleShowMobile(name) {
       }, 100);
         if(lowerCaseName === 'mail') clippySendemailfunction();
         if(lowerCaseName === 'winamp') clippySongFunction();
-        if(lowerCaseName === 'msn') clippyUsernameFunction();
         if(lowerCaseName === 'nft') {
           handleDoubleClickiframe('Nft', setOpenProjectExpand, setProjectUrl)
           handleShow('Internet');
@@ -1857,7 +1940,7 @@ function handleShowMobile(name) {
     const newZIndex = (maxZindexRef.current || 0) + 1;
 
     setState.forEach((item) => {
-      const itemName = item.name.toLowerCase();
+      const itemName = item.name.toLowerCase().split(' ').join('');
 
       if (itemName === LowerCaseName) {
         if (item.type === 'userCreatedFolder') {
@@ -1894,9 +1977,6 @@ function handleShowMobile(name) {
       prevIcons.map(icon => ({ ...icon, focus: false }))
     );
   }
-
-
-
 
   function inlineStyleExpand (name) {
     const passedName = name.split(' ').join('').toLowerCase();

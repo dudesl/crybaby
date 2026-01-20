@@ -188,17 +188,10 @@ export function imageMapping (name, type) {
       return Project;
 
     case "NotePad":
+    case "Notepad":
     case "notepad":
-    case "Poema 0":
-    case "Poema 1":
-    case "Poema 2":
-    case "Poema 3":
-    case "Poema 4":
-    case "Poema 5":
-    case "Poema 6":
-    case "Poema 7":
-    case "Poema 8":
-    case "Poema 9":
+    case "Cosas que no sirven":
+    case "lo que ya no existe :C":
       return notepad
 
     case "Store":
@@ -338,7 +331,7 @@ if (now - lastTapTime < 300) {
     case 'Nft': window.open('https://opennft.netlify.app/', '_blank'); break;
     case 'Note': window.open('https://fullstack-stickynotes.netlify.app/', '_blank'); break;
     case 'Type': window.open('https://yuteoctober.github.io/typingGame/', '_blank'); break;
-    case 'Github': window.open('https://github.com/Yuteoctober/wins95Portfolio/', '_blank'); break;
+    case 'Github': window.open('https://github.com/dudesl/crybaby', '_blank'); break;
     case '3dObject': window.open('https://yuteoctober.github.io/3d_book/', '_blank'); break;
     case 'Fortune': window.open('https://yuteoctober.github.io/week_fortune/', '_blank'); break;
     default: break; 

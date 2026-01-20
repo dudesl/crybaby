@@ -1,183 +1,64 @@
-Windows 95 Portfolio
+# CryBaby 0.0.1-alpha
 
-Live Demo: https://yuteoctober.github.io/wins95Portfolio/
+**CryBaby 0.0.1-alpha** es una obra de tecnopoesía creada por **Santiago Barchetta** que explora la programación como forma de escritura y la inteligencia artificial como herramienta de mediación y expansión poética. El proyecto parte del poemario inédito *Cry Baby*, de la poeta **Marlene Ayala**, y propone su reconfiguración en una experiencia digital interactiva.
 
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/markdown.png?raw=true)
+![CryBaby Banner](src/assets/bio_pc.png)
 
-React Project:
-  - Inspired by actual windows 95 and some other idea from windows 95's portfolios
-  - Everything built by me from scratch (No style component!)
+## Concepto
 
+La obra se presenta como un sitio web que emula un entorno operativo de Windows 95, inscribiéndose en la estética webcore y en las memorias digitales de fines de los años noventa y comienzos de los dos mil. En este entorno, los poemas aparecen como archivos y aplicaciones, transformando el acto de lectura en una experiencia situada basada en la navegación, la interacción y el error.
 
-Featured Functionality
+CryBaby 0.0.1-alpha concibe el código como lenguaje y al desarrollo de software como una práctica expresiva. La inteligencia artificial es utilizada como apoyo en los procesos de investigación, diseño y codificación, sin sustituir la toma de decisiones artísticas. La obra se presenta en estado alpha, asumiendo la inestabilidad y la falla como parte constitutiva de su lógica poética.
 
-- Log in
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/login.gif?raw=true)
+## Autores
 
-- Drag and Drop
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/dragDrop.gif?raw=true)
+### Marlene Ayala
+**(Buenos Aires, 1991)**
 
-- Change icon size
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/iconSize.gif?raw=true)
+![Marlene Ayala](src/assets/pxArt-mar.png)
 
-- Change background
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/bg.gif?raw=true)
+Es poeta, artista visual y editora. Reside en la provincia de San Luis. Actualmente dirige **Luz Futura Ediciones**, sello dedicado a la poesía contemporánea.
 
-- Run command
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/run.gif?raw=true)
+Publicó el libro [Family Game](https://editorialmatrerita.gumroad.com/l/dWBJl) (Perniciosa Ediciones, 2016; reeditado por Matrerita en 2020 y por MalViaje, México, en 2023) y los fanzines [Macumbita (2021)](https://editorialmatrerita.gumroad.com/l/wNEAJ), Kaiju (2023) y Tuturrito (2023), este último un fanzine interactivo con poemas para labios.
 
-- Live Chat
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/msn.gif?raw=true)
+Como poeta digital, explora el cruce entre lenguaje, tecnología y cuerpo. Ha creado obras como *Consumo Consumación* (2021), una serie de poemas-glitch que utilizan códigos QR; *Esta historia no está disponible* (2023), con visuales generados en p5.js, hydraojack y blackout digital; y *Sad Trash* (2023), libro para historias de Instagram, seleccionado para el pabellón Verbivocovisual de la Wrong Biennale y para el Volumen II de la revista Lit(e)Lat.
 
-- Notification
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/Noti.gif?raw=true)
+En 2017 participó en la primera residencia del FIPR y en 2023 fue convocada al ciclo Poesía en voz alta del Festival Poesía YA! y en 2025, al 19º Festival Mundial de Poesía de Venezuela. Su obra ha sido publicada en revistas como DigoPalabra.TXT, La Tribu, Aura poesía visual, Poetas siglo XXI, Low-Fi ardentía y Vuela palabra, entre otras.
 
-- Calendar
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/calendar.gif?raw=true)
+### Santiago Barchetta
+**(Córdoba, 1987)**
 
-- Mine Sweeper
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/game.gif?raw=true)
+![Santiago Barchetta](src/assets/pxArt-santi.png)
 
-- Shutting Down
-  
-![alt text](https://github.com/Yuteoctober/wins95Portfolio/blob/main/src/assets/shutdown.gif?raw=true)
+Es poeta y programador. Reside en la provincia de San Luis. Trabaja en el campo del desarrollo de software desde hace más de veinte años y se ha vinculado al ámbito artístico a través de la gestión cultural y la comunicación. En 2023 organizó la Feria del Libro Literal en la ciudad de San Luis.
 
+Trabajó en Mercado Libre entre 2014 y 2020, donde se especializó en la construcción de interfaces visuales para productos digitales de alto alcance. Entre 2020 y 2023 formó parte de BeBot, estudio y startup de diseño conversacional, enfocándose en el diseño y desarrollo de interfaces conversacionales. Actualmente trabaja en Naranja X, donde lidera un equipo de tecnología dedicado a la construcción de agentes conversacionales.
 
-All the functionalities
+Su práctica poética se desarrolla en el cruce entre escritura, tecnología y sistemas computacionales. Concibe la programación como una forma de escritura y el código como un espacio de producción simbólica. Desde allí explora la poesía expandida en soportes escritos, visuales y sonoros, trabajando con estéticas del glitch, tecnopoéticas y procesos de co-hibridación con inteligencia artificial, entendidos no como herramientas instrumentales sino como lenguajes que intervienen la voz, la autoría y la materialidad del poema.
 
-  - Drag and Drop
-  - Shrink and Expand window
-  - Start Menu
-  - Resize window
-  - Hide and unhide
-  - One click to highlight
-  - Double Click to open (also works on mobile using usestate to capture the first touch and counting time within 3ms)
-  - Introduce Clippy assistant, who always gives you inspiration speeches
-  - now Clippy has function to show up and give you advices, when you click on certain thing
-  - Added Shutdown Button
-    - Shutdown
-    - Restart
-    - log out
+[Un hogar (Luz Futura Ediciones, 2024)](https://drive.google.com/file/d/1eIPX-UT9mt2geLVlsO6JeBFgyOTfB_bd/view?usp=drive_link) es su primera publicación. Actualmente desarrolla diversas obras en proceso donde la escritura se fragmenta, se reprograma y se despliega en múltiples formatos.
 
-  - Added animation on Shutdown
-  - Added Log in page 
-    - Added mario animation running
-    - Click on ? button can increase mario's size
+---
 
-  - Added MSN
-    - Live chat app connected to backend Node, Express and Mongodb    (free server is slow sometimes)
-    - Chat is live and has expiration key each session to prevent spam
-    - Added filter words
-    - Added auto delete for spams on the server side
+## Entorno y Funcionalidades
 
-  - Added MineSweeper
-    - flag can now be placed on desktop
+El entorno de CryBaby 0.0.1-alpha recrea la experiencia de un sistema operativo clásico con funcionalidades interactivas:
 
-  - Added Settings
-    - Wallpaper can now be changed
-    - Theme will also be changed along with wallpapaer
+*   **Login**: Acceso simulado al sistema.
+    ![Login](src/assets/login.gif)
+*   **Drag and Drop**: Manipulación de iconos y ventanas.
+    ![Drag and Drop](src/assets/dragDrop.gif)
+*   **Personalización**: Cambio de fondo de pantalla, tamaño de iconos y temas.
+    ![Background](src/assets/bg.gif)
+*   **MSN Messenger**: Chat en vivo simulado (con notificaciones y sonidos).
+    ![MSN](src/assets/msn.gif)
+*   **Aplicaciones**: Paint, Buscaminas, Reproductor de música (Winamp), Notepad, Calendario.
+*   **Clippy**: Asistente virtual que ofrece "inspiración".
+*   **Sistema de Archivos**: Navegación por carpetas, papelera de reciclaje y gestión de ventanas.
 
-  - Added Run command 
-    - Created Run command windows 10/04/2024
-    - Now Run command is fully functioned
-    - Added Error handling when type in the wrong file name
+### Detalles Técnicos
+Este proyecto está construido con React y no utiliza componentes de estilo prefabricados, emulando la estética Windows 95 desde cero con CSS.
+*   **Librerías principales**: React Draggable, Framer-motion, Webamp, react-calendar.
+*   **Backend**: Node, Express y MongoDB para funcionalidades de chat y noticias.
 
-  - Added new drag and drop feature
-    - now every icon can be drag and drop to any folder
-    - fixed bug where dragging out of fold cause other icon to flow in different direction by adding key to its container to rearrange(re-mount) the container
-    - icons will now be saved in user localstroage
-
-  - Added notification when page loaded
-    - display message and running animation
-
-  - Added MSN notification
-    - Notification will pops up when there is a new message when MSN is hidden or closed
-
-  - Now MSN live chat is using websocket instead of API for better performance
-    - Added Reconnecting websocket, reconnect chat after user nevigate away and come back
-
-  - Added Icon size adjustable on the icon next to the clock on footer
-
-  - Added Calender by clicking the time on the footer 10/30/2024
-
-  - Added sub folder on start menu imitating real windows 95 functionality 11/06/2024
-
-  - Added BitCoin price real-time tracking display and icon celebrating BTC hits $100k 12/5/2024
-    - User can hide / unhide in tap bar 
-    - Using Coinbase websocket to display
-
-  - Added Effect pattern in settings 1/19/2025
-  - Added My Computer and working on file system 1/26/2025
-
-  - Added Right Click and still working on more functions 2/13/2025
-    - on Desktop uses right click
-    - on mobile uses long press 
-    - Right click can be done on icon now
-
-  - Added Right click on each icon and icon in bin 2/16/2025
-    - right clicking on icon now able to open and delete
-    - after icon being deleted, it will move to RecycleBin
-    - right click on icon in RecycleBin will show option to restore
-    - clicking on restore will store the icon to its previous position
-  
-  - Added Paint using Library [Paint](https://github.com/1j01/jspaint)
-  - Added AiAgent project 3/1/2025
-
-  - Added News icon on task bar
-    - can display tatest news by clicking on the article
-    - connected to back-end
-
-  - Added Tempature on news App 18/06/2025
-    - can detect user's location
-    - able to switch between Celcius and Farenheit 21/06/2025
-
-  - Added Patch App 21/06/2025
-  - Now weather prediction can track user's local time 22/6/2025
-  - Added Weather 🌙 sticker when its night time 22/6/2025
-
-  - Added color picker to Settings for background customization. 26/06/2025
-
-  - Added 3D Object in Project folder. 10/07/2025
-  - Added AI Chat Bot to MSN app. 18/07/2025
-  - Chat Bot is able to be switched on/off
-  - Added Weekly Fortune Teller in Project folder. 21/07/2025
-  - Added Tile grid App **Inspired from Windows 10 and windows phone  10/27/2025
-  - Added fetching background from tile screen mode with toggle on/off 30/07/2025
-  - Added Icons on Tile screen 31/07/2025
-  - Added Added Reconnect to MSN chat 03/08/2025
-  - Added Task Manager APP 14/08/2025
-  - Add bitcoin chart 30/08/2025
-  - Re-design BTC widget 30/08/2025
-  - Add MSN nudge sound effect 20/09/2025
-    - Send nudge to server and broadcast to all clients
-    - Nudge shakes the chat window
-  - Added sorting icon right click 10/02/2025
-    - Each folder's icons can be sorted by name
-  - Added togglable Google Search bar 10/03/2025
-  - Added confirmation before permanently delete file 10/29/2025
-  - Added Store icon 10/30/2025
-  - All the apps in Store are now free to install 11/02/2025
-  - All the apps that being installed or uninstalled are now being add or remove on Tile as well 11/02/2025
-  - All apps are now able to install and uninstall in the store 11/02/2025
-  - Now icon will be added and delete dynamically, and width will be adjusted automatically
-  - New icon will be able to be added on the footer bottom right corner" 11/05/2025
-
-Library used:
-  - React Draggable => drag and drop functionality
-  - Framer-motion => for some animation
-  - Webamp => Winamp music player (for music app)
-  - npm i react-calendar => for calender
-
-All the windows 95 icons and others can be found here
-special thanks to whoever own this web
-site: https://oldwindowsicons.tumblr.com/tagged/windows%2095
-
+[Live Demo](https://dudesl.github.io/crybaby/)

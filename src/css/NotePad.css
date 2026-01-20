@@ -1,0 +1,62 @@
+.notepad_container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #c0c0c0;
+    box-shadow: inset 1px 1px #dfdfdf, 1px 1px #000000;
+}
+
+.notepad_menubar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    padding: 2px 5px;
+    margin-top: 2px;
+}
+
+.notepad_menu_item {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    color: black;
+    cursor: default;
+}
+
+.notepad_menu_item::first-letter {
+    text-decoration: underline;
+}
+
+.notepad_textarea {
+    flex-grow: 1;
+    margin: 2px;
+    border: none;
+    box-shadow: inset 1px 1px #000000, 1px 1px #ffffff;
+    resize: none;
+    outline: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    padding: 5px;
+    overflow: auto;
+    white-space: pre;
+}
+
+/* Scrollbar styling to look retro if possible, though browser dependent */
+.notepad_textarea::-webkit-scrollbar {
+    width: 16px;
+    background: #dfdfdf;
+}
+
+.notepad_textarea::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border: 1px solid #dfdfdf;
+    box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #000;
+}
+
+.notepad_textarea::-webkit-scrollbar-button {
+    background: #c0c0c0;
+    height: 16px;
+    border: 1px solid #dfdfdf;
+    box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #000;
+}

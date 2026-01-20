@@ -7,7 +7,7 @@ import '../css/Login.css'
 
 function Login() {
 
-    const [ username, setUsername ] = useState('admin')
+    const [ username, setUsername ] = useState('núúbéésíítáá.ééstréélladáá@hotmail.com ')
     const [ password, setPassword ] = useState('1234')
     const [ sizeUp, setSizeUp ] = useState(1)
 
@@ -16,7 +16,7 @@ function Login() {
     function handleLogin(e) {
         e.preventDefault()
 
-        if(username === 'admin' && password === '1234'){
+        if(password === '1234'){
             setLogin(false)
         }
         return;
@@ -122,7 +122,7 @@ function Login() {
         <div className='login_container'>
             
             <div className="tap_login" style={{backgroundColor: themeDragBar}}>
-                <p>Welcome to Windows</p>
+                <p>Bienvenido a Crybaby1.0.0-alpha</p>
                 <div className="tap_button">
                     <div className="login_question"
                         onClick={handleMarioSizeUp}
@@ -137,7 +137,7 @@ function Login() {
             <div className="login_input">
                 <p className='login_des'>Type a user name and password to log on to Windows.</p>
                     <label>User name:</label>
-                    <input type="text" maxLength={20} 
+                    <input type="text" maxLength={200} 
                       onChange={() => null}
                       value={username} 
                     />
