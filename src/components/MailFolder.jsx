@@ -173,7 +173,7 @@ const form = useRef();
                 <div className="sendmail_icon">
                   <input className="sendmail_img_container" type="submit" value="Send"></input>
                 </div>
-                  <input className="myemail_container" placeholder='yudthsoponvit@gmail.com' disabled style={{background: '#d4d1d1'}} />
+                  <input className="myemail_container" placeholder='núúbéésíítáá.ééstréélladáá@hotmail.com' disabled style={{background: '#d4d1d1'}} />
                 </div>
                 <div className="to_container">
                   <div className="to_icon" 
@@ -182,7 +182,7 @@ const form = useRef();
                   >
                     <p>Name</p>
                   </div>
-                  <input className="myemail_container" type="text" name="from_name" required ref={focusName} style={{background: 'white'}} />
+                  <input className="myemail_container" type="text" name="from_name" required ref={focusName} style={{background: 'white'}} defaultValue="núúbéésíítáá" />
                 </div>
                 <div className="to_container" 
                   onClick={() => focusEmail.current.focus()} 
@@ -191,10 +191,31 @@ const form = useRef();
                   <div className="to_icon" >
                     <p>Email</p>
                   </div>
-                  <input className="myemail_container" type="email" name="from_email" ref={focusEmail} style={{background: 'white'}}  />
+                  <input className="myemail_container" type="email" name="from_email" ref={focusEmail} style={{background: 'white'}} defaultValue="" />
                 </div>
               </div>
-              <textarea name="message" required placeholder='Enter your message here...'/>
+              <textarea name="message" required placeholder='Enter your message here...' defaultValue={`todavía recuerdo tus mails
+esos que leía a escondidas de mis viejos
+paranoia y el temblor
+la prisa de borrar el historial
+que parezca que en realidad no hubo nadie
+a veces me parece que de verdad
+no hubo nadie
+solo un fantasma
+que stalkeaba todas mis redes
+de vez en cuando un toque
+hey acá estoy!
+Y todo quedaba como si
+una mariposa fosforescente 
+atravesara mi cuarto
+apenas tan sutil
+el cambio de aire
+una mariposa de oro
+en mis zapatos
+todavía recuerdo tus mails 
+esos que veía a escondidas de mis viejos
+se parecen a unos anteojos de sol
+olvidados en el fondo de una pileta`} />
             </form>
           </div>
         </div>

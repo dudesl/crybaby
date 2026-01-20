@@ -219,6 +219,7 @@
     margin: 0 auto;
     background: #c5c4c4;
     overflow: hidden;
+    overflow-y: auto;
 }
 
 .form_container {
@@ -332,15 +333,24 @@
     cursor: pointer;
 }
 
+.folder_content-mail form {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
 .folder_folder-mail textarea {
     width: calc(100% - 8px);
-    height: 100svh;
+    flex-grow: 1;
+    min-height: 200px;
     margin-left: 4.5px;
     padding: 6px;
     font-size: 14px;
     border: 2px solid black;
     border-right-color: white;
     border-left-color: black;
+    resize: none;
+    overflow-y: visible;
 }
 
 .folder_folder-mail textarea::placeholder {

@@ -410,11 +410,10 @@ export default function Footer() {
     }
 
     function handleClipperTalk() {
-        if(clippyThanks) return clippySuggest[1];
+        if(clippyThanks) return clippySuggest[0];
         if(clippyTouched) return clippyPhrase.interruption[0].phrase;
-        if(clippySendemail) return clippySuggest[0]
-        if(clippySong) return clippySuggest[2]
-        if(clippyUsername) return chatDown? clippySuggest[4] : onlineUser < 2 ? clippySuggest[5] : clippySuggest[3]
+        if(clippySong) return clippySuggest[1];
+        if(clippyUsername) return chatDown? clippySuggest[3] : onlineUser < 2 ? clippySuggest[4] : clippySuggest[2];
 
         return clippyPhrase.inspiration[clippyIndex].phrase // return default from phrase
     }
