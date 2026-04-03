@@ -34,6 +34,7 @@ import Patch from './components/Patch';
 import WindowsDragLogin from './components/WindowsDragLogin';
 import TaskManager from './components/TaskManager';
 import Notepad from './apps/notepad/Notepad';
+import readmeContent from './readmeContent';
 import { StyleHide, imageMapping,
   handleDoubleClickEnterLink,handleDoubleTapEnterMobile,
   handleDoubleClickiframe, handleDoubleTapiframeMobile,
@@ -267,6 +268,9 @@ function App() {
   const [NotepadExpand, setNotepadExpand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
+  const [ReadmeExpand, setReadmeExpand] = useState(
+    {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
+
   const [Poem1Expand, setPoem1Expand] = useState(
     {expand: false, show: false, hide: false, focusItem: true, x: 0, y: 0, zIndex: 1,});
 
@@ -333,6 +337,12 @@ function App() {
   // Define all state setter functions and corresponding clear functions in an array
   const allSetters = [setClippyThanks, setClippySendemail, setClippySong, setClippyUsername];
   const allClears = [ClearTOclippyThanksYouFunction, ClearTOclippySendemailfunction, ClearTOSongfunction, ClearTOclippyUsernameFunction];
+
+  useEffect(() => { // auto-open README window after login
+    if (!login) {
+      handleShow('Readme');
+    }
+  }, [login]);
 
   useEffect(() => { // force user to update version by clearing their local storage!
     // setTimeout(() => {
@@ -1016,6 +1026,7 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
     NotepadExpand, setNotepadExpand,
     notepadContent, setNotepadContent,
     notepadTitle, setNotepadTitle,
+    ReadmeExpand, setReadmeExpand,
   }
 
 
@@ -1147,6 +1158,14 @@ function handleShowInfolderMobile(name, type) { //important handleshow for in fo
         <Store/>
         <TaskManager/>
         <Notepad/>
+        <Notepad
+            id="Readme"
+            state={ReadmeExpand}
+            setState={setReadmeExpand}
+            title="README.TXT - Notepad"
+            content={readmeContent}
+            readOnly={true}
+        />
         <Notepad
             id="Cosas que no sirven"
             state={Poem1Expand}
@@ -1601,6 +1620,7 @@ function ObjectState() {
     { name: 'Utility',     setter: setUtilityExpand,    usestate: UtilityExpand,    color: 'rgba(116, 85, 54, 0.85)', size: 'small' },
     { name: 'TaskManager', setter: setTaskManagerExpand,usestate: TaskManagerExpand,color: 'rgba(218, 160, 109, 0.85)', size: 'small' },
     { name: 'Notepad',     setter: setNotepadExpand,    usestate: NotepadExpand,    color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
+    { name: 'Readme',      setter: setReadmeExpand,     usestate: ReadmeExpand,     color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     { name: 'Cosas que no sirven', setter: setPoem1Expand, usestate: Poem1Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     { name: 'lo que ya no existe :C', setter: setPoem2Expand, usestate: Poem2Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },
     { name: 'poema', setter: setPoem3Expand, usestate: Poem3Expand, color: 'rgba(46, 108, 176, 0.85)', size: 'small' },

@@ -72,3 +72,10 @@ Este proyecto está construido con React y no utiliza componentes de estilo pref
 *   **Backend**: Node, Express y MongoDB para funcionalidades de chat y noticias.
 
 [Live Demo](https://dudesl.github.io/crybaby/)
+
+---
+
+## Documentación
+
+* [Funcionalidades de la Experiencia](docs/functionality-overview.md) — descripción detallada de cada módulo interactivo y la presencia poética en el sistema.
+* [Implementación Técnica](docs/technical-implementation.md) — arquitectura, estructura de componentes, estado global y librerías.
