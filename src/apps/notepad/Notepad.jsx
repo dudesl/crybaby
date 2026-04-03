@@ -20,12 +20,13 @@ function Notepad(props) {
     } = useContext(UseContext);
 
     // Props to allow multiple instances (override context if provided)
-    const { 
-        state = NotepadExpand, 
-        setState = setNotepadExpand, 
-        content = notepadContent, 
+    const {
+        state = NotepadExpand,
+        setState = setNotepadExpand,
+        content = notepadContent,
         title = notepadTitle,
-        id = 'Notepad'
+        id = 'Notepad',
+        readOnly = false,
     } = props;
 
     const defaultText = `README.TXT
@@ -170,8 +171,10 @@ Feel free to type your own notes here.
                     <textarea
                         className="notepad_textarea"
                         value={text}
-                        onChange={(e) => setText(e.target.value)}
+                        onChange={(e) => { if (!readOnly) setText(e.target.value); }}
                         spellCheck={false}
+                        readOnly={readOnly}
+                        style={readOnly ? { cursor: 'default' } : undefined}
                     />
                 </div>
             </div>
